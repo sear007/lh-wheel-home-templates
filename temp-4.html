@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LH Wheels Zone — Template 04 (Midnight Void & Luminous Gold)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Poppins', 'system-ui', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --screen-bg: #050505;
+      --header-bg: linear-gradient(180deg, rgba(5, 5, 5, 0.65) 0%, rgba(5, 5, 5, 0.08) 100%);
+      --header-border: rgba(255, 210, 90, 0.16);
+      --card-bg: rgba(13, 12, 10, 0.78);
+      --card-elevated: rgba(22, 20, 15, 0.88);
+      --card-border: rgba(255, 210, 90, 0.28);
+      --tile-bg: rgba(12, 11, 9, 0.74);
+      --tile-border: rgba(255, 210, 90, 0.30);
+      --tile-shadow: 0 0 18px rgba(255, 208, 86, 0.08), inset 0 1px 0 rgba(255, 224, 130, 0.16);
+      --accent: #FFD25A;
+      --accent-grad: linear-gradient(90deg, #E2A926 0%, #FFE07D 52%, #E2A926 100%);
+      --on-accent: #050505;
+      --text-main: #FFFFFF;
+      --text-sub: #C2B8A3;
+      --text-muted: #7E7665;
+      --input-bg: rgba(12, 11, 9, 0.72);
+      --nav-bg: rgba(6, 6, 6, 0.95);
+      --map-bg: #080807;
+      --map-grid: rgba(255, 210, 90, 0.08);
+      --discount-bg: #FFD25A;
+      --discount-text: #050505;
+      --radius-card: 18px;
+      --radius-tile: 16px;
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.7), 0 0 16px rgba(255, 210, 90, 0.06);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes radarPulse {
+      0% { transform: scale(0.8); opacity: 0.85; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+    .radar-ring { animation: radarPulse 2.2s infinite ease-out; }
+
+    .app-screen {
+      background-color: var(--screen-bg);
+      color: var(--text-main);
+    }
+    .art-backdrop { background-image: url('./assets/art_oled_aurora_bg.jpg'); background-size: cover; background-position: top center; }
+    
+    .app-header {
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--header-border);
+      backdrop-filter: blur(12px);
+    }
+    .app-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+    }
+    .app-tile {
+      background: var(--tile-bg);
+      border: 1px solid var(--tile-border);
+      border-radius: var(--radius-tile);
+      box-shadow: var(--tile-shadow);
+      transition: transform 0.14s ease, border-color 0.2s ease;
+    }
+    .app-tile:hover { border-color: var(--accent); }
+    .app-tile:active { transform: scale(0.95); }
+    .app-input {
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+    }
+    .app-nav {
+      background: var(--nav-bg);
+      border-top: 1px solid var(--header-border);
+      backdrop-filter: blur(16px);
+    }
+    .app-map {
+      background-color: var(--map-bg);
+      background-image:
+        linear-gradient(var(--map-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--map-grid) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .accent-btn {
+      background: var(--accent-grad);
+      color: var(--on-accent);
+    }
+    .view-btn-active {
+      background: var(--accent) !important;
+      color: var(--on-accent) !important;
+    }
+    .view-btn-idle {
+      background: transparent !important;
+      color: var(--text-sub) !important;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col items-center justify-center p-2 sm:p-5 font-sans antialiased selection:bg-amber-400 selection:text-black" style="background:#030303">
+
+  <!-- Minimal Single-Line Desktop Header -->
+  <div class="hidden md:flex items-center justify-between w-full max-w-[420px] mb-2.5 px-2 text-[11px]">
+    <div class="flex items-center gap-2 whitespace-nowrap">
+      <span class="inline-block w-2 h-2 rounded-full animate-pulse shrink-0" style="background:#FFD25A"></span>
+      <span class="font-bold tracking-wide uppercase text-[#FFD25A]">Template 04 · Luminous Gold Streak</span>
+    </div>
+    <span class="whitespace-nowrap text-amber-200/45">LH Wheels Zone</span>
+  </div>
+
+  <!-- Smartphone Outer Frame -->
+  <div class="relative w-full max-w-[420px] h-[860px] max-h-[94vh] bg-[#0B0A08] rounded-[46px] p-[11px] shadow-[0_28px_80px_-15px_rgba(0,0,0,0.98),0_0_0_1px_rgba(255,210,90,0.28)] flex flex-col overflow-hidden">
+
+    <!-- Hardware Dynamic Island -->
+    <div class="absolute top-[18px] left-1/2 -translate-x-1/2 w-[114px] h-[25px] bg-black rounded-full z-50 flex items-center justify-between px-3 border border-white/10 pointer-events-none">
+      <div class="w-2.5 h-2.5 rounded-full bg-[#1a1d24] border border-amber-400/40"></div>
+      <div class="w-1.5 h-1.5 rounded-full bg-[#FFD100]"></div>
+    </div>
+
+    <!-- Inner Mobile App Screen -->
+    <div class="app-screen art-backdrop  relative flex-1 w-full rounded-[36px] overflow-hidden flex flex-col">
+      <div class="absolute inset-0 bg-gradient-to-b from-black/10 via-[#050505]/48 to-[#050505] pointer-events-none"></div>
+
+      <!-- Status Bar -->
+      <div class="relative z-20 h-11 px-6 pt-2 flex items-center justify-between text-[11px] font-semibold text-white/90 shrink-0 select-none">
+        <span>9:41</span>
+        <div class="flex items-center gap-1.5">
+          <i data-lucide="signal" class="w-3.5 h-3.5"></i>
+          <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+          <div class="w-5 h-2.5 border border-white/80 rounded-[3px] p-[1px] flex items-center">
+            <div class="w-full h-full rounded-[1px]" style="background:var(--accent)"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1. TEMPLATE-SPECIFIC TOP HEADER -->
+      
+      <header class="app-header relative z-20 px-4 pt-1 pb-2.5 shrink-0">
+        <div class="flex items-center justify-between gap-2">
+          <button type="button" class="flex items-center gap-2 min-w-0 text-left active:opacity-80 transition">
+            <div class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border" style="background:rgba(255,210,90,0.12);border-color:rgba(255,210,90,0.35)">
+              <i data-lucide="map-pin" class="w-4 h-4" style="color:var(--accent)"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="text-[9.5px] uppercase tracking-wider leading-none" style="color:var(--text-sub)">Your Location</p>
+              <div class="flex items-center gap-1 mt-0.5">
+                <h1 class="text-[13px] font-bold truncate text-white">Phnom Penh · Toul Kork</h1>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 shrink-0" style="color:var(--accent)"></i>
+              </div>
+            </div>
+          </button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" class="h-8 px-2.5 rounded-full font-extrabold text-[10px] flex items-center gap-1 active:scale-90 transition accent-btn shadow-[0_0_14px_rgba(255,210,90,0.3)]">
+              <i data-lucide="scan-line" class="w-3.5 h-3.5"></i>
+              <span>Scan</span>
+            </button>
+            <button type="button" class="relative w-8 h-8 rounded-full flex items-center justify-center border active:scale-90 transition" style="background:rgba(12,11,9,0.8);border-color:var(--card-border)" aria-label="Notifications">
+              <i data-lucide="bell" class="w-4 h-4" style="color:var(--accent)"></i>
+              <span class="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-red-500 text-white text-[8px] font-bold flex items-center justify-center">2</span>
+            </button>
+          </div>
+        </div>
+        <div class="mt-2.5 flex items-center gap-2 rounded-xl px-3 py-2 app-input backdrop-blur-md">
+          <i data-lucide="search" class="w-4 h-4 shrink-0" style="color:var(--text-muted)"></i>
+          <input id="searchInput" type="text" oninput="handleSearch(this.value)" placeholder="Search parts, rims, nearby service..." class="bg-transparent text-xs w-full outline-none" style="color:var(--text-main)" />
+          <button type="button" class="p-1 rounded-lg hover:bg-amber-400/15 active:scale-90 transition shrink-0" aria-label="Visual Scan Search">
+            <i data-lucide="camera" class="w-4 h-4" style="color:var(--accent)"></i>
+          </button>
+        </div>
+      </header>
+    
+
+      <!-- MAIN SCROLLABLE HOME FEED -->
+      <main id="mainScroll" class="relative z-10 flex-1 overflow-y-auto no-scrollbar px-4 pt-3 pb-24 space-y-4">
+
+        <!-- 2. GOLD HERO CARD (TRANSPARENT BLACK LH LOGO DIRECTLY ON GOLD) -->
+        
+    <section class="relative rounded-[20px] overflow-hidden border border-[#FFE699]/80 shadow-[0_14px_30px_rgba(0,0,0,0.65)]">
+      <img src="./assets/art_card_aurora_shimmer_gold.jpg" alt="LH Wheels Zone Gold VIP Card" class="absolute inset-0 w-full h-full object-cover object-right" />
+      
+      <div class="relative p-3.5 text-[#140F06]">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <!-- Authentic Transparent Pure-Black LH Logo directly on Gold Surface -->
+            <img src="./assets/lh_logo_transparent.png" alt="LH Wheels Zone" class="h-9 w-auto object-contain drop-shadow-[0_1px_1px_rgba(255,244,210,0.5)]" />
+            <div class="border-l border-[#5E4514]/35 pl-2.5">
+              <p class="text-[8.5px] font-extrabold tracking-widest uppercase text-[#4B3610] leading-none">LUMINOUS 24K</p>
+              <p class="text-[11px] font-extrabold text-[#140F06] mt-0.5 leading-none">Gold Verified</p>
+            </div>
+          </div>
+          <span class="text-[9px] font-bold px-2.5 py-1 rounded-full bg-[#151109] text-[#F4D57F] border border-[#7E5D1C] shrink-0">E-Shop + Service</span>
+        </div>
+        <div class="mt-3">
+          <h2 class="text-[17px] font-extrabold leading-tight">Phnom Penh Rim Pro</h2>
+          <p class="text-[11px] font-semibold text-[#3A290D]">24 Products · 2/3 Slots Open</p>
+        </div>
+        <div class="grid grid-cols-3 gap-1.5 mt-3 pt-2.5 border-t border-[#6E521C]/30">
+          <button type="button" class="flex items-center justify-center gap-1.5 py-1.5 rounded-xl bg-[#161109]/90 hover:bg-black text-[#F4D57F] text-[10px] font-bold active:scale-95 transition">
+            <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> Post Ad
+          </button>
+          <button type="button" class="flex items-center justify-center gap-1.5 py-1.5 rounded-xl bg-[#161109]/90 hover:bg-black text-[#F4D57F] text-[10px] font-bold active:scale-95 transition">
+            <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i> My Hub
+          </button>
+          <button type="button" class="flex items-center justify-center gap-1.5 py-1.5 rounded-xl bg-[#161109]/90 hover:bg-black text-[#F4D57F] text-[10px] font-bold active:scale-95 transition">
+            <i data-lucide="crown" class="w-3.5 h-3.5"></i> Upgrade
+          </button>
+        </div>
+      </div>
+    </section>
+  
+
+        <!-- 3. 3×2 QUICK CATEGORY GRID -->
+        <section>
+          <div class="grid grid-cols-3 gap-2.5">
+            
+        <button type="button" onclick="scrollToEl('featuredSection')" class="app-tile backdrop-blur-md py-3.5 px-2 flex flex-col items-center justify-center gap-2">
+          <i data-lucide="store" class="w-7 h-7 stroke-[1.75]" style="color:#FFD25A;filter:drop-shadow(0 0 8px rgba(255,210,90,0.45));"></i>
+          <span class="text-[11px] font-semibold leading-tight">Products</span>
+        </button>
+      
+        <button type="button" onclick="scrollToEl('servicesSection')" class="app-tile backdrop-blur-md py-3.5 px-2 flex flex-col items-center justify-center gap-2">
+          <i data-lucide="wrench" class="w-7 h-7 stroke-[1.75]" style="color:#FFD25A;filter:drop-shadow(0 0 8px rgba(255,210,90,0.45));"></i>
+          <span class="text-[11px] font-semibold leading-tight">Services</span>
+        </button>
+      
+        <button type="button" onclick="scrollToEl('nearbyMapSection')" class="app-tile backdrop-blur-md py-3.5 px-2 flex flex-col items-center justify-center gap-2">
+          <i data-lucide="map-pin" class="w-7 h-7 stroke-[1.75]" style="color:#FFD25A;filter:drop-shadow(0 0 8px rgba(255,210,90,0.45));"></i>
+          <span class="text-[11px] font-semibold leading-tight">Nearby</span>
+        </button>
+      
+        <button type="button" onclick="scrollToEl('servicesSection')" class="app-tile backdrop-blur-md py-3.5 px-2 flex flex-col items-center justify-center gap-2">
+          <i data-lucide="headset" class="w-7 h-7 stroke-[1.75]" style="color:#FFD25A;filter:drop-shadow(0 0 8px rgba(255,210,90,0.45));"></i>
+          <span class="text-[11px] font-semibold leading-tight">Urgent Help</span>
+        </button>
+      
+        <button type="button"  class="app-tile backdrop-blur-md py-3.5 px-2 flex flex-col items-center justify-center gap-2">
+          <i data-lucide="user" class="w-7 h-7 stroke-[1.75]" style="color:#FFD25A;filter:drop-shadow(0 0 8px rgba(255,210,90,0.45));"></i>
+          <span class="text-[11px] font-semibold leading-tight">Profile</span>
+        </button>
+      
+        <button type="button"  class="app-tile backdrop-blur-md py-3.5 px-2 flex flex-col items-center justify-center gap-2">
+          <i data-lucide="messages-square" class="w-7 h-7 stroke-[1.75]" style="color:#FFD25A;filter:drop-shadow(0 0 8px rgba(255,210,90,0.45));"></i>
+          <span class="text-[11px] font-semibold leading-tight">Contact</span>
+        </button>
+      
+          </div>
+        </section>
+
+        <!-- 4. DUAL NEARBY MAP (SHOPS & SERVICES) -->
+        <section id="nearbyMapSection" class="app-card overflow-hidden backdrop-blur-md">
+          <div class="px-3 py-2 flex items-center justify-between border-b" style="border-color:var(--header-border)">
+            <div class="flex items-center gap-1.5">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+              </span>
+              <span class="text-[11px] font-bold">Nearby Shops & Services</span>
+            </div>
+            <div class="flex items-center gap-1 text-[9.5px] font-bold">
+              <button type="button" onclick="setMapFilter('All')" data-map-tab="All" class="map-tab px-2 py-0.5 rounded-full active:scale-95 transition" style="background:var(--accent);color:var(--on-accent)">All</button>
+              <button type="button" onclick="setMapFilter('Products')" data-map-tab="Products" class="map-tab px-2 py-0.5 rounded-full active:scale-95 transition" style="background:var(--card-elevated);color:var(--text-sub)">Products</button>
+              <button type="button" onclick="setMapFilter('Services')" data-map-tab="Services" class="map-tab px-2 py-0.5 rounded-full active:scale-95 transition" style="background:var(--card-elevated);color:var(--text-sub)">Services</button>
+            </div>
+          </div>
+
+          <div class="relative h-32 app-map overflow-hidden">
+            <svg class="absolute inset-0 w-full h-full opacity-85" viewBox="0 0 400 140" preserveAspectRatio="none">
+              <path d="M335,0 Q355,70 328,140 L400,140 L400,0 Z" fill="#121517" />
+              <path d="M0,40 L340,54" stroke="#24211A" stroke-width="5.5" fill="none" />
+              <path d="M20,112 L335,96" stroke="#24211A" stroke-width="4.5" fill="none" />
+              <path d="M135,0 L150,140" stroke="#24211A" stroke-width="5.5" fill="none" />
+              <path d="M225,46 L142,44 L147,98" stroke="#FFD25A" stroke-width="2.6" stroke-dasharray="5,4" fill="none" />
+            </svg>
+
+            <div class="absolute left-[10%] top-[14%] px-1.5 py-0.5 rounded text-[8.5px] font-semibold bg-black/80" style="color:var(--text-sub)">Russian Blvd</div>
+
+            <!-- User GPS Pin -->
+            <div class="absolute left-[36%] top-[68%] -translate-x-1/2 -translate-y-1/2 flex items-center justify-center">
+              <span class="w-8 h-8 rounded-full radar-ring absolute" style="background:var(--accent);opacity:0.35"></span>
+              <div class="w-4 h-4 rounded-full border-2 border-white shadow" style="background:var(--accent)"></div>
+            </div>
+
+            <!-- Service Pro Pin -->
+            <button id="mapPinService" type="button" onclick="selectMapSpot('Master Key Auto KH', '1.4 km · 2/3 Open', 'Live Call')" class="absolute left-[58%] top-[32%] -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full bg-emerald-500 text-black text-[9px] font-extrabold shadow flex items-center gap-1 hover:scale-105 active:scale-95 transition">
+              <i data-lucide="wrench" class="w-2.5 h-2.5"></i> 2/3 Open
+            </button>
+
+            <!-- E-Shop Pin -->
+            <button id="mapPinShop" type="button" onclick="selectMapSpot('Phnom Penh Rim Pro', '1.2 km · Mobile Install', 'View Shop')" class="absolute left-[75%] top-[64%] -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full text-[9px] font-extrabold shadow flex items-center gap-1 hover:scale-105 active:scale-95 transition" style="background:var(--accent);color:var(--on-accent)">
+              <i data-lucide="store" class="w-2.5 h-2.5"></i> Rim Pro
+            </button>
+
+            <!-- Active Pin Info Bar -->
+            <div class="absolute bottom-2 left-2 right-2 px-2.5 py-1.5 rounded-xl flex items-center justify-between text-[10px]" style="background:rgba(10,9,7,0.88);border:1px solid var(--card-border)">
+              <span id="mapInfoText" class="truncate"><strong>Master Key Auto KH</strong> · 1.4 km · 2/3 Open</span>
+              <button id="mapInfoCta" type="button" class="text-emerald-400 font-extrabold shrink-0 ml-2 active:scale-95 transition">Live Call</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. FEATURED PRODUCTS (DISCOUNT PRIORITY + GRID / LIST TOGGLE!) -->
+        <section id="featuredSection" class="space-y-2.5">
+          <div class="rounded-2xl p-3 border flex items-center justify-between" style="background:linear-gradient(90deg, rgba(16,14,9,0.9) 0%, rgba(36,28,11,0.88) 55%, rgba(12,11,9,0.92) 100%);border-color:var(--card-border)">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase tracking-wider" style="background:var(--discount-bg);color:var(--discount-text)">-20% Priority</span>
+                <span class="text-[11px] font-bold" style="color:var(--accent)">Featured Products</span>
+              </div>
+              <p class="text-[10px] mt-0.5" style="color:var(--text-sub)">Ordered: Pro Discounts → Pro Shops → Free Ads</p>
+            </div>
+            <div class="flex items-center gap-1 text-[10px] font-extrabold shrink-0">
+              <span id="timerH" class="px-1.5 py-0.5 rounded" style="background:var(--accent);color:var(--on-accent)">02</span>
+              <span style="color:var(--accent)">:</span>
+              <span id="timerM" class="px-1.5 py-0.5 rounded" style="background:var(--accent);color:var(--on-accent)">45</span>
+              <span style="color:var(--accent)">:</span>
+              <span id="timerS" class="px-1.5 py-0.5 rounded" style="background:var(--accent);color:var(--on-accent)">18</span>
+            </div>
+          </div>
+
+          <!-- Filter Pills + Working Grid / List View Switcher -->
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+              <button type="button" onclick="setShopFilter('All')" data-shop-tab="All" class="shop-tab px-2.5 py-1 rounded-full text-[10px] font-bold shrink-0 active:scale-95 transition" style="background:var(--accent);color:var(--on-accent)">All</button>
+              <button type="button" onclick="setShopFilter('Discount')" data-shop-tab="Discount" class="shop-tab px-2.5 py-1 rounded-full text-[10px] font-bold shrink-0 active:scale-95 transition" style="background:var(--card-bg);border:1px solid var(--card-border);color:var(--text-sub)">-20%</button>
+              <button type="button" onclick="setShopFilter('Pro Shops')" data-shop-tab="Pro Shops" class="shop-tab px-2.5 py-1 rounded-full text-[10px] font-bold shrink-0 active:scale-95 transition" style="background:var(--card-bg);border:1px solid var(--card-border);color:var(--text-sub)">Pro</button>
+              <button type="button" onclick="setShopFilter('Free Ads')" data-shop-tab="Free Ads" class="shop-tab px-2.5 py-1 rounded-full text-[10px] font-bold shrink-0 active:scale-95 transition" style="background:var(--card-bg);border:1px solid var(--card-border);color:var(--text-sub)">Free Ads</button>
+            </div>
+
+            <!-- Grid / List Layout Toggle -->
+            <div class="inline-flex items-center p-0.5 rounded-lg border shrink-0" style="background:var(--card-bg);border-color:var(--card-border)">
+              <button id="btnViewGrid" type="button" onclick="setProductView('grid')" class="view-btn-active w-7 h-6 rounded-md flex items-center justify-center active:scale-90 transition-transform" title="Grid View" aria-label="Grid View">
+                <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+              </button>
+              <button id="btnViewList" type="button" onclick="setProductView('list')" class="view-btn-idle w-7 h-6 rounded-md flex items-center justify-center active:scale-90 transition-transform" title="List View" aria-label="List View">
+                <i data-lucide="list" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Product Listing Container (Switches between 2-Column Grid & Horizontal List!) -->
+          <div id="productGrid" class="grid grid-cols-2 gap-2.5"></div>
+        </section>
+
+        <!-- 6. PRIORITY SERVICES & LIVE CAPACITY -->
+        <section id="servicesSection" class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-[13px] font-bold" style="color:var(--accent)">Priority Services</h2>
+            <span class="text-[10px] font-semibold" style="color:var(--text-sub)">Live Slot Capacity</span>
+          </div>
+          <div id="servicesList" class="space-y-2"></div>
+        </section>
+
+      </main>
+
+      <!-- 7. EXACT 5-TAB LH WHEELS ZONE BOTTOM NAVIGATION -->
+      <nav class="app-nav absolute bottom-0 inset-x-0 h-[72px] px-2 pb-1.5 flex items-center justify-around z-30">
+        <button type="button" onclick="selectNav('Home'); scrollToTop();" data-nav="Home" class="nav-btn flex flex-col items-center gap-0.5 active:scale-95 transition min-w-[52px]" style="color:var(--accent)">
+          <i data-lucide="home" class="w-5 h-5"></i>
+          <span class="text-[9.5px] font-bold">Home</span>
+        </button>
+
+        <button type="button" onclick="selectNav('Live Chat')" data-nav="Live Chat" class="nav-btn relative flex flex-col items-center gap-0.5 active:scale-95 transition min-w-[52px]" style="color:var(--text-sub)">
+          <i data-lucide="message-circle" class="w-5 h-5"></i>
+          <span class="absolute -top-1 right-1 w-4 h-3.5 rounded-full bg-red-500 text-white text-[8px] font-bold flex items-center justify-center">3</span>
+          <span class="text-[9.5px] font-medium">Live Chat</span>
+        </button>
+
+        
+        <!-- Center Elevated Double-Ring Gold Floating Button -->
+        <div class="relative -top-4 flex flex-col items-center">
+          <button type="button" onclick="selectNav('Market'); scrollToEl('featuredSection');" data-nav="Market" class="w-[54px] h-[54px] rounded-full p-[2.5px] flex items-center justify-center active:scale-90 transition" style="background:var(--accent-grad);box-shadow:0 8px 22px rgba(216,174,74,0.45)">
+            <div class="w-full h-full rounded-full border-[2.5px] border-[#0B0A08] flex items-center justify-center" style="background:var(--accent-grad)">
+              <i data-lucide="store" class="w-5 h-5 stroke-[2.3]" style="color:var(--on-accent)"></i>
+            </div>
+          </button>
+          <span class="text-[9.5px] font-extrabold mt-0.5" style="color:var(--accent)">Market</span>
+        </div>
+        
+
+        <button type="button" onclick="selectNav('My Cart')" data-nav="My Cart" class="nav-btn relative flex flex-col items-center gap-0.5 active:scale-95 transition min-w-[52px]" style="color:var(--text-sub)">
+          <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+          <span id="navCartCount" class="absolute -top-1 right-1 w-4 h-3.5 rounded-full text-[8px] font-extrabold flex items-center justify-center" style="background:var(--accent);color:var(--on-accent)">2</span>
+          <span class="text-[9.5px] font-medium">My Cart</span>
+        </button>
+
+        <button type="button" onclick="selectNav('Me')" data-nav="Me" class="nav-btn flex flex-col items-center gap-0.5 active:scale-95 transition min-w-[52px]" style="color:var(--text-sub)">
+          <i data-lucide="user" class="w-5 h-5"></i>
+          <span class="text-[9.5px] font-medium">Me</span>
+        </button>
+      </nav>
+
+    </div>
+  </div>
+
+  <script>
+    const PRODUCTS = [
+      { id: 0, name: 'Michelin Pilot Sport 4 · 225/45 R17', shop: 'Phnom Penh Rim Pro', tier: 'Pro Partner', priority: true, price: 116.00, oldPrice: 145.00, discount: '-20%', addon: '+ Mobile Install $12', img: './assets/figma_sample_tire.png' },
+      { id: 1, name: 'Forged 18" Alloy Rim Set (Matte)', shop: 'Apex Wheel Studio', tier: 'E-Shop Pro', priority: true, price: 480.00, oldPrice: null, discount: null, addon: '+ Shop Install $10', img: './assets/sampleProdImage.png' },
+      { id: 2, name: 'Carbon Sport Steering Wheel 350mm', shop: 'Dara Auto Parts', tier: 'E-Shop Pro', priority: true, price: 115.00, oldPrice: null, discount: null, addon: 'Item Only / Delivery', img: './assets/figma_sample_steering.png' },
+      { id: 3, name: 'Used Nexen 205/55 R16 (Set of 4)', shop: 'Sokha (Free User)', tier: 'Free Ad', priority: false, price: 160.00, oldPrice: null, discount: null, addon: 'Call / Chat only', img: './assets/figma_cat_accessories.png' },
+    ];
+
+    const SERVICES = [
+      { id: 0, title: '24/7 Car Locksmith Rescue', provider: 'Master Key Auto KH · 1.4 km', badge: '2/3 Slots Open', open: true, price: 'From $15.00', img: './assets/figma_service_maintenance.png' },
+      { id: 1, title: 'Mobile Tire & Rim Change', provider: 'Phnom Penh Rim Pro · 1.2 km', badge: '3/4 Slots Open', open: true, price: 'From $12.00', img: './assets/figma_service_install.png' },
+      { id: 2, title: '4-Wheel Laser Alignment', provider: 'Pro Align Garage · 2.1 km', badge: 'Busy · Full 3/3', open: false, price: 'From $25.00', img: './assets/figma_service_alignment.png' },
+    ];
+
+    const LANGS = [
+      { code: 'EN', file: 'english.png' },
+      { code: 'KH', file: 'cambodia.png' },
+      { code: 'ZH', file: 'china.png' },
+      { code: 'VN', file: 'vietnames.png' },
+    ];
+
+    let activeShopFilter = 'All';
+    let productViewMode = 'grid';
+    let searchTerm = '';
+    let cartCount = 2;
+    let langIndex = 0;
+
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const items = PRODUCTS.filter(p => {
+        const matchTab = activeShopFilter === 'All'
+          || (activeShopFilter === 'Discount' && p.discount)
+          || (activeShopFilter === 'Pro Shops' && p.priority)
+          || (activeShopFilter === 'Free Ads' && !p.priority);
+        const q = searchTerm.trim().toLowerCase();
+        const matchQ = !q || p.name.toLowerCase().includes(q) || p.shop.toLowerCase().includes(q);
+        return matchTab && matchQ;
+      });
+
+      if (productViewMode === 'list') {
+        grid.className = 'flex flex-col gap-2.5';
+        grid.innerHTML = items.map(p => `
+          <div class="app-card p-2 flex items-center gap-2.5 cursor-pointer active:scale-[0.99] transition backdrop-blur-md">
+            <div class="relative w-24 h-24 rounded-xl overflow-hidden bg-black/25 shrink-0">
+              <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover" />
+              ${p.discount ? `<span class="absolute top-1 left-1 text-[8.5px] font-extrabold px-1.5 py-0.5 rounded-full shadow" style="background:var(--discount-bg);color:var(--discount-text)">${p.discount}</span>` : ''}
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col justify-between h-24 py-0.5">
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[8.5px] font-bold px-1.5 py-0.5 rounded-full" style="${p.priority ? 'background:rgba(216,174,74,0.16);color:var(--accent);border:1px solid rgba(216,174,74,0.35)' : 'background:rgba(255,255,255,0.08);color:#D4D4D8'}">${p.tier}</span>
+                  <span class="text-[9.5px] truncate" style="color:var(--text-sub)">${p.shop}</span>
+                </div>
+                <h3 class="text-[11.5px] font-bold leading-snug truncate mt-1">${p.name}</h3>
+                <p class="text-[9.5px] truncate font-medium" style="color:${p.priority ? 'var(--accent)' : 'var(--text-muted)'}">${p.addon}</p>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-baseline gap-1.5">
+                  <span class="text-[13.5px] font-extrabold" style="color:var(--accent)">$${p.price.toFixed(2)}</span>
+                  ${p.oldPrice ? `<span class="text-[10px] line-through" style="color:var(--text-muted)">$${p.oldPrice.toFixed(2)}</span>` : ''}
+                </div>
+                ${p.priority
+                  ? `<button type="button" onclick="incrementCart()" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold accent-btn active:scale-90 transition">+ Cart</button>`
+                  : `<button type="button" class="px-2.5 py-1 rounded-lg text-[10px] font-bold border active:scale-90 transition" style="border-color:var(--card-border);color:var(--text-sub)">Call</button>`
+                }
+              </div>
+            </div>
+          </div>
+        `).join('');
+        return;
+      }
+
+      grid.className = 'grid grid-cols-2 gap-2.5';
+      grid.innerHTML = items.map(p => `
+        <div class="app-card overflow-hidden flex flex-col justify-between cursor-pointer active:scale-[0.98] transition backdrop-blur-md">
+          <div>
+            <div class="relative h-28 overflow-hidden bg-black/25">
+              <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover" />
+              <span class="absolute top-1.5 left-1.5 text-[9px] font-bold px-1.5 py-0.5 rounded-full" style="${p.priority ? 'background:rgba(14,12,8,0.88);color:#F3D279;border:1px solid #C5962C' : 'background:rgba(14,12,8,0.78);color:#D4D4D8'}">${p.tier}</span>
+              ${p.discount ? `<span class="absolute top-1.5 right-1.5 text-[9px] font-extrabold px-1.5 py-0.5 rounded-full shadow" style="background:var(--discount-bg);color:var(--discount-text)">${p.discount}</span>` : ''}
+            </div>
+            <div class="p-2 pb-1">
+              <h3 class="text-[11px] font-bold leading-snug line-clamp-2 min-h-[28px]">${p.name}</h3>
+              <p class="text-[9.5px] truncate mt-0.5" style="color:var(--text-sub)">${p.shop}</p>
+              <p class="text-[9.5px] truncate font-medium" style="color:${p.priority ? 'var(--accent)' : 'var(--text-muted)'}">${p.addon}</p>
+            </div>
+          </div>
+          <div class="px-2 pb-2 pt-1 flex items-end justify-between gap-1">
+            <div>
+              <span class="text-[13px] font-extrabold leading-none" style="color:var(--accent)">$${p.price.toFixed(2)}</span>
+              ${p.oldPrice ? `<span class="block text-[9.5px] line-through" style="color:var(--text-muted)">$${p.oldPrice.toFixed(2)}</span>` : ''}
+            </div>
+            ${p.priority
+              ? `<button type="button" onclick="incrementCart()" class="px-2 py-1 rounded-lg text-[10px] font-extrabold accent-btn active:scale-90 transition">+ Cart</button>`
+              : `<button type="button" class="px-2 py-1 rounded-lg text-[10px] font-bold border active:scale-90 transition" style="border-color:var(--card-border);color:var(--text-sub)">Call</button>`
+            }
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setProductView(mode) {
+      productViewMode = mode;
+      const bg = document.getElementById('btnViewGrid');
+      const bl = document.getElementById('btnViewList');
+      bg.classList.toggle('view-btn-active', mode === 'grid');
+      bg.classList.toggle('view-btn-idle', mode !== 'grid');
+      bl.classList.toggle('view-btn-active', mode === 'list');
+      bl.classList.toggle('view-btn-idle', mode !== 'list');
+      renderProducts();
+    }
+
+    function renderServices() {
+      const list = document.getElementById('servicesList');
+      list.innerHTML = SERVICES.map(s => `
+        <div class="app-card p-2.5 flex items-center gap-2.5 cursor-pointer active:scale-[0.99] transition backdrop-blur-md">
+          <img src="${s.img}" alt="${s.title}" class="w-12 h-12 rounded-xl object-cover shrink-0" />
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-bold truncate">${s.title}</p>
+            <p class="text-[10px] truncate" style="color:var(--text-sub)">${s.provider}</p>
+            <div class="flex items-center gap-1.5 mt-1">
+              <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full ${s.open ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/35' : 'bg-red-500/15 text-red-400 border border-red-500/35'}">${s.badge}</span>
+              <span class="text-[10px] font-bold" style="color:var(--accent)">${s.price}</span>
+            </div>
+          </div>
+          <button type="button" class="w-9 h-9 rounded-full ${s.open ? 'accent-btn' : 'bg-zinc-500/20'} flex items-center justify-center shrink-0 shadow active:scale-90 transition">
+            <i data-lucide="phone" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function setShopFilter(tab) {
+      activeShopFilter = tab;
+      document.querySelectorAll('.shop-tab').forEach(btn => {
+        const active = btn.dataset.shopTab === tab;
+        btn.style.background = active ? 'var(--accent)' : 'var(--card-bg)';
+        btn.style.color = active ? 'var(--on-accent)' : 'var(--text-sub)';
+        btn.style.border = active ? 'none' : '1px solid var(--card-border)';
+      });
+      renderProducts();
+    }
+
+    function setMapFilter(tab) {
+      document.querySelectorAll('.map-tab').forEach(btn => {
+        const active = btn.dataset.mapTab === tab;
+        btn.style.background = active ? 'var(--accent)' : 'var(--card-elevated)';
+        btn.style.color = active ? 'var(--on-accent)' : 'var(--text-sub)';
+      });
+      document.getElementById('mapPinService').style.display = tab === 'Products' ? 'none' : 'flex';
+      document.getElementById('mapPinShop').style.display = tab === 'Services' ? 'none' : 'flex';
+    }
+
+    function selectMapSpot(name, detail, ctaLabel) {
+      document.getElementById('mapInfoText').innerHTML = '<strong>' + name + '</strong> · ' + detail;
+      document.getElementById('mapInfoCta').textContent = ctaLabel;
+    }
+
+    function handleSearch(val) { searchTerm = val; renderProducts(); }
+
+    function incrementCart() {
+      cartCount++;
+      document.getElementById('navCartCount').textContent = cartCount;
+    }
+
+    function cycleLanguage() {
+      langIndex = (langIndex + 1) % LANGS.length;
+      const l = LANGS[langIndex];
+      const el = document.getElementById('langBtn');
+      if (el) el.innerHTML = '<img src="./assets/' + l.file + '" alt="' + l.code + '" class="w-full h-full object-cover rounded-[5px]" />';
+    }
+
+    function selectNav(name) {
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.style.color = b.dataset.nav === name ? 'var(--accent)' : 'var(--text-sub)';
+      });
+    }
+
+    function scrollToTop() { document.getElementById('mainScroll').scrollTo({ top: 0, behavior: 'smooth' }); }
+    function scrollToEl(id) { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+
+    let countdownSec = 2 * 3600 + 45 * 60 + 18;
+    setInterval(() => {
+      if (countdownSec > 0) countdownSec--;
+      const h = String(Math.floor(countdownSec / 3600)).padStart(2, '0');
+      const m = String(Math.floor((countdownSec % 3600) / 60)).padStart(2, '0');
+      const s = String(countdownSec % 60).padStart(2, '0');
+      const eh = document.getElementById('timerH');
+      if (eh) { eh.textContent = h; document.getElementById('timerM').textContent = m; document.getElementById('timerS').textContent = s; }
+    }, 1000);
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('view') === 'list') setProductView('list');
+      else renderProducts();
+      renderServices();
+      lucide.createIcons();
+      if (params.get('scroll') === 'products') {
+        const el = document.getElementById('featuredSection');
+        if (el) el.scrollIntoView();
+      }
+    });
+  </script>
+</body>
+</html>
