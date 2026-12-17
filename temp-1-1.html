@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LH Wheels Zone — គំរូទី 01-1 (សូត្រមាសស្អាត)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Kantumruy Pro', 'Poppins', 'system-ui', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --screen-bg: #09090A;
+      --header-bg: linear-gradient(180deg, rgba(10, 9, 7, 0.62) 0%, rgba(10, 9, 7, 0.14) 100%);
+      --header-border: rgba(216, 174, 74, 0.14);
+      --card-bg: #14120E;
+      --card-elevated: #1E1A13;
+      --card-border: rgba(197, 150, 44, 0.34);
+      --tile-bg: linear-gradient(145deg, rgba(24, 21, 15, 0.92), rgba(13, 12, 9, 0.96));
+      --tile-border: rgba(197, 150, 44, 0.38);
+      --tile-shadow: 0 8px 18px rgba(0,0,0,0.5), inset 0 1px 0 rgba(243,210,121,0.12);
+      --accent: #D8AE4A;
+      --accent-grad: linear-gradient(90deg, #9E741E 0%, #DFB758 50%, #9A701C 100%);
+      --on-accent: #09090A;
+      --text-main: #F6F0E2;
+      --text-sub: #B8AD95;
+      --text-muted: #7F7663;
+      --input-bg: rgba(18, 16, 12, 0.92);
+      --nav-bg: rgba(10, 9, 8, 0.96);
+      --map-bg: #0F100E;
+      --map-grid: rgba(216, 174, 74, 0.08);
+      --discount-bg: #D9383A;
+      --discount-text: #FFFFFF;
+      --radius-card: 18px;
+      --radius-tile: 16px;
+      --shadow-card: 0 10px 26px rgba(0, 0, 0, 0.52);
+    }
+
+    body { font-family: 'Kantumruy Pro', 'Poppins', system-ui, sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes radarPulse {
+      0% { transform: scale(0.8); opacity: 0.85; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+    .radar-ring { animation: radarPulse 2.2s infinite ease-out; }
+
+    .app-screen {
+      background-color: var(--screen-bg);
+      color: var(--text-main);
+    }
+    .art-backdrop { background-image: url('./assets/luxury_gold_bg.png'); background-size: cover; background-position: top center; }
+    
+    .app-header {
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--header-border);
+      backdrop-filter: blur(12px);
+    }
+    .app-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+    }
+    .app-tile {
+      background: var(--tile-bg);
+      border: 1px solid var(--tile-border);
+      border-radius: var(--radius-tile);
+      box-shadow: var(--tile-shadow);
+      transition: transform 0.14s ease, border-color 0.2s ease;
+    }
+    .app-tile:hover { border-color: var(--accent); }
+    .app-tile:active { transform: scale(0.95); }
+    .app-input {
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+    }
+    .app-nav {
+      background: var(--nav-bg);
+      border-top: 1px solid var(--header-border);
+      backdrop-filter: blur(16px);
+    }
+    .app-map {
+      background-color: var(--map-bg);
+      background-image:
+        linear-gradient(var(--map-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--map-grid) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .accent-btn {
+      background: var(--accent-grad);
+      color: var(--on-accent);
+    }
+    .view-btn-active {
+      background: var(--accent) !important;
+      color: var(--on-accent) !important;
+    }
+    .view-btn-idle {
+      background: transparent !important;
+      color: var(--text-sub) !important;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col items-center justify-center p-2 sm:p-5 font-sans antialiased selection:bg-amber-400 selection:text-black" style="background:#060504">
+
+  <!-- Minimal Single-Line Desktop Header -->
+  <div class="hidden md:flex items-center justify-between w-full max-w-[420px] mb-2.5 px-2 text-[11px]">
+    <div class="flex items-center gap-2 whitespace-nowrap">
+      <span class="inline-block w-2 h-2 rounded-full animate-pulse shrink-0" style="background:#D8AE4A"></span>
+      <span class="font-bold tracking-wide text-[#E6BF63]">គំរូទី 01-1 · សូត្រមាសស្អាត</span>
+    </div>
+    <span class="whitespace-nowrap text-amber-200/45">LH Wheels Zone</span>
+  </div>
+
+  <!-- Smartphone Outer Frame -->
+  <div class="relative w-full max-w-[420px] h-[860px] max-h-[94vh] bg-[#0B0A08] rounded-[46px] p-[11px] shadow-[0_28px_80px_-15px_rgba(0,0,0,0.96),0_0_0_1px_rgba(216,174,74,0.30)] flex flex-col overflow-hidden">
+
+    <!-- Hardware Dynamic Island -->
+    <div class="absolute top-[18px] left-1/2 -translate-x-1/2 w-[114px] h-[25px] bg-black rounded-full z-50 flex items-center justify-between px-3 border border-white/10 pointer-events-none">
+      <div class="w-2.5 h-2.5 rounded-full bg-[#1a1d24] border border-amber-400/40"></div>
+      <div class="w-1.5 h-1.5 rounded-full bg-[#FFD100]"></div>
+    </div>
+
+    <!-- Inner Mobile App Screen -->
+    <div class="app-screen art-backdrop  relative flex-1 w-full rounded-[36px] overflow-hidden flex flex-col">
+      <div class="absolute inset-0 bg-gradient-to-b from-black/18 via-[#09090A]/76 to-[#09090A] pointer-events-none"></div>
+
+      <!-- Status Bar -->
+      <div class="relative z-20 h-11 px-6 pt-2 flex items-center justify-between text-[11px] font-semibold text-white/90 shrink-0 select-none">
+        <span>9:41</span>
+        <div class="flex items-center gap-1.5">
+          <i data-lucide="signal" class="w-3.5 h-3.5"></i>
+          <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+          <div class="w-5 h-2.5 border border-white/80 rounded-[3px] p-[1px] flex items-center">
+            <div class="w-full h-full rounded-[1px]" style="background:var(--accent)"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1. UNIQUE HEADER (NO FLAG, SEARCH HIDDEN BY DEFAULT!) -->
+      
+      <header class="app-header relative z-20 px-4 pt-1 pb-2.5 shrink-0">
+        <div class="flex items-center justify-between gap-2">
+          <button type="button" class="flex items-center gap-2.5 min-w-0 text-left active:opacity-80 transition">
+            <div class="w-9 h-9 rounded-full overflow-hidden shrink-0 border-2" style="border-color:var(--accent)">
+              <img src="./assets/figma_profile_avatar.png" alt="សុខា វណ្ណ" class="w-full h-full object-cover" />
+            </div>
+            <div class="min-w-0">
+              <p class="text-[10px] leading-none" style="color:var(--text-sub)">សួស្តីពេលព្រឹក!</p>
+              <h1 class="text-[14px] font-bold truncate mt-0.5 text-white">សុខា វណ្ណ</h1>
+            </div>
+          </button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="toggleSearch()" class="w-8 h-8 rounded-lg flex items-center justify-center border active:scale-90 transition" style="background:rgba(18,16,12,0.8);border-color:var(--card-border)" aria-label="ស្វែងរក">
+              <i data-lucide="search" class="w-4 h-4" style="color:var(--accent)"></i>
+            </button>
+            <button type="button" class="relative w-8 h-8 rounded-lg flex items-center justify-center border active:scale-90 transition" style="background:rgba(18,16,12,0.8);border-color:var(--card-border)" aria-label="ការជូនដំណឹង">
+              <i data-lucide="bell" class="w-4 h-4" style="color:var(--accent)"></i>
+              <span class="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-red-500 text-white text-[8px] font-bold flex items-center justify-center">2</span>
+            </button>
+          </div>
+        </div>
+        
+    <div id="searchDrawer" class="hidden mt-2.5 flex items-center gap-2 rounded-xl px-3 py-2 app-input backdrop-blur-md">
+      <i data-lucide="search" class="w-4 h-4 shrink-0" style="color:var(--accent)"></i>
+      <input id="searchInput" type="text" oninput="handleSearch(this.value)" placeholder="ស្វែងរកសំបកកង់ យ៉ាន់ ជាងសោរឡាន..." class="bg-transparent text-xs w-full outline-none" style="color:var(--text-main)" />
+      <button type="button" class="p-1 rounded-lg hover:bg-amber-400/15 active:scale-90 transition shrink-0" aria-label="ស្កេនរូបភាព">
+        <i data-lucide="scan-line" class="w-4 h-4" style="color:var(--accent)"></i>
+      </button>
+      <button type="button" onclick="toggleSearch()" class="p-0.5 rounded-lg opacity-70 hover:opacity-100 shrink-0" aria-label="បិទ">
+        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+      </button>
+    </div>
+  
+      </header>
+    
+
+      <!-- MAIN SCROLLABLE HOME FEED -->
+      <main id="mainScroll" class="relative z-10 flex-1 overflow-y-auto no-scrollbar px-4 pt-3 pb-24 space-y-4">
+        
+      <!-- 1. Champagne VIP Card with Black Transparent LH Logo -->
+      <section class="relative rounded-[20px] overflow-hidden border border-[#F3D998]/70 shadow-[0_14px_30px_rgba(0,0,0,0.65)]">
+        <img src="./assets/luxury_gold_card.png" alt="LH VIP Card" class="absolute inset-0 w-full h-full object-cover object-right" />
+        <div class="relative p-3.5 text-[#140F06]">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <img src="./assets/lh_logo_transparent.png" alt="LH" class="h-9 w-auto object-contain drop-shadow-[0_1px_1px_rgba(255,244,210,0.5)]" />
+              <div class="border-l border-[#5E4514]/35 pl-2.5">
+                <p class="text-[9px] font-bold text-[#4B3610] leading-none">ដៃគូផ្លូវការ</p>
+                <p class="text-[11px] font-extrabold text-[#140F06] mt-0.5 leading-none">គណនីមាស Pro</p>
+              </div>
+            </div>
+            <span class="text-[9px] font-bold px-2.5 py-1 rounded-full bg-[#151109] text-[#F4D57F] border border-[#7E5D1C] shrink-0">ហាង + សេវា</span>
+          </div>
+          <div class="mt-3">
+            <h2 class="text-[16px] font-extrabold leading-tight">ហាងកង់ឡាន ភ្នំពេញ Pro</h2>
+            <p class="text-[11px] font-semibold text-[#3A290D] mt-0.5">ផលិតផល 24 · សេវាទំនេរ 2/3</p>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5 mt-3 pt-2.5 border-t border-[#6E521C]/30">
+            <button type="button" class="flex items-center justify-center gap-1 py-1.5 rounded-xl bg-[#161109]/90 hover:bg-black text-[#F4D57F] text-[10px] font-bold active:scale-95 transition">
+              <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> បង្ហោះលក់
+            </button>
+            <button type="button" class="flex items-center justify-center gap-1 py-1.5 rounded-xl bg-[#161109]/90 hover:bg-black text-[#F4D57F] text-[10px] font-bold active:scale-95 transition">
+              <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i> ហាងខ្ញុំ
+            </button>
+            <button type="button" class="flex items-center justify-center gap-1 py-1.5 rounded-xl bg-[#161109]/90 hover:bg-black text-[#F4D57F] text-[10px] font-bold active:scale-95 transition">
+              <i data-lucide="crown" class="w-3.5 h-3.5"></i> កញ្ចប់ Pro
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 3×2 Icon-Only Luxury Grid -->
+      <section class="grid grid-cols-3 gap-2.5">
+        
+          <button type="button" onclick="scrollToEl('featuredSection')" class="app-tile py-3.5 px-2 flex flex-col items-center justify-center gap-2">
+            <i data-lucide="store" class="w-7 h-7 stroke-[1.75]" style="color:#D8AE4A;filter:drop-shadow(0 2px 6px rgba(216,174,74,0.22))"></i>
+            <span class="text-[11px] font-semibold leading-tight">ផលិតផល</span>
+          </button>
+        
+          <button type="button" onclick="scrollToEl('servicesSection')" class="app-tile py-3.5 px-2 flex flex-col items-center justify-center gap-2">
+            <i data-lucide="wrench" class="w-7 h-7 stroke-[1.75]" style="color:#D8AE4A;filter:drop-shadow(0 2px 6px rgba(216,174,74,0.22))"></i>
+            <span class="text-[11px] font-semibold leading-tight">សេវាកម្ម</span>
+          </button>
+        
+          <button type="button" onclick="scrollToEl('nearbyMapSection')" class="app-tile py-3.5 px-2 flex flex-col items-center justify-center gap-2">
+            <i data-lucide="map-pin" class="w-7 h-7 stroke-[1.75]" style="color:#D8AE4A;filter:drop-shadow(0 2px 6px rgba(216,174,74,0.22))"></i>
+            <span class="text-[11px] font-semibold leading-tight">នៅជិតអ្នក</span>
+          </button>
+        
+          <button type="button" onclick="scrollToEl('servicesSection')" class="app-tile py-3.5 px-2 flex flex-col items-center justify-center gap-2">
+            <i data-lucide="headset" class="w-7 h-7 stroke-[1.75]" style="color:#D8AE4A;filter:drop-shadow(0 2px 6px rgba(216,174,74,0.22))"></i>
+            <span class="text-[11px] font-semibold leading-tight">ជំនួយបន្ទាន់</span>
+          </button>
+        
+          <button type="button"  class="app-tile py-3.5 px-2 flex flex-col items-center justify-center gap-2">
+            <i data-lucide="user" class="w-7 h-7 stroke-[1.75]" style="color:#D8AE4A;filter:drop-shadow(0 2px 6px rgba(216,174,74,0.22))"></i>
+            <span class="text-[11px] font-semibold leading-tight">គណនី</span>
+          </button>
+        
+          <button type="button"  class="app-tile py-3.5 px-2 flex flex-col items-center justify-center gap-2">
+            <i data-lucide="messages-square" class="w-7 h-7 stroke-[1.75]" style="color:#D8AE4A;filter:drop-shadow(0 2px 6px rgba(216,174,74,0.22))"></i>
+            <span class="text-[11px] font-semibold leading-tight">ទំនាក់ទំនង</span>
+          </button>
+        
+      </section>
+
+      
+      
+    <section id="featuredSection" class="space-y-2.5">
+      <div class="flex items-center justify-between"><h2 class="text-[13px] font-bold" style="color:var(--accent)">ផលិតផលពេញនិយម</h2></div>
+
+      <!-- Filter Pills + Working Grid / List Switcher -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <button type="button" onclick="setShopFilter('All')" data-shop-tab="All" class="shop-tab px-2.5 py-1 rounded-full text-[10px] font-bold shrink-0 active:scale-95 transition" style="background:var(--accent);color:var(--on-accent)">ទាំងអស់</button>
+          <button type="button" onclick="setShopFilter('Discount')" data-shop-tab="Discount" class="shop-tab px-2.5 py-1 rounded-full text-[10px] font-bold shrink-0 active:scale-95 transition" style="background:var(--card-bg);border:1px solid var(--card-border);color:var(--text-sub)">បញ្ចុះតម្លៃ</button>
+          <button type="button" onclick="setShopFilter('Pro Shops')" data-shop-tab="Pro Shops" class="shop-tab px-2.5 py-1 rounded-full text-[10px] font-bold shrink-0 active:scale-95 transition" style="background:var(--card-bg);border:1px solid var(--card-border);color:var(--text-sub)">ហាង Pro</button>
+          <button type="button" onclick="setShopFilter('Free Ads')" data-shop-tab="Free Ads" class="shop-tab px-2.5 py-1 rounded-full text-[10px] font-bold shrink-0 active:scale-95 transition" style="background:var(--card-bg);border:1px solid var(--card-border);color:var(--text-sub)">ប្រកាសហ្វ្រី</button>
+        </div>
+
+        <div class="inline-flex items-center p-0.5 rounded-lg border shrink-0" style="background:var(--card-bg);border-color:var(--card-border)">
+          <button id="btnViewGrid" type="button" onclick="setProductView('grid')" class="view-btn-active w-7 h-6 rounded-md flex items-center justify-center active:scale-90 transition-transform" title="មើលជាក្រឡា" aria-label="មើលជាក្រឡា">
+            <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+          </button>
+          <button id="btnViewList" type="button" onclick="setProductView('list')" class="view-btn-idle w-7 h-6 rounded-md flex items-center justify-center active:scale-90 transition-transform" title="មើលជាបញ្ជី" aria-label="មើលជាបញ្ជី">
+            <i data-lucide="list" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="productGrid" class="grid grid-cols-2 gap-2.5"></div>
+    </section>
+  
+      
+    <section id="servicesSection" class="space-y-2.5">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[13px] font-bold" style="color:var(--accent)">សេវាកម្មអាទិភាព</h2>
+        <span class="text-[10px] font-semibold" style="color:var(--text-sub)">ស្ថានភាពទំនេរ</span>
+      </div>
+      <div id="servicesList" class="space-y-2"></div>
+    </section>
+  
+    
+      </main>
+
+      <!-- 7. BOTTOM NAVIGATION (KHMER) -->
+      
+    <nav class="app-nav absolute bottom-0 inset-x-0 h-[68px] px-2 pb-1.5 flex items-center justify-around z-30">
+      <button type="button" onclick="selectNav('Home'); scrollToTop();" data-nav="Home" class="nav-btn flex flex-col items-center gap-0.5 active:scale-95 transition min-w-[52px]" style="color:var(--accent)">
+        <i data-lucide="home" class="w-5 h-5"></i>
+        <span class="text-[9.5px] font-bold">ទំព័រដើម</span>
+      </button>
+
+      <button type="button" onclick="selectNav('Live Chat')" data-nav="Live Chat" class="nav-btn relative flex flex-col items-center gap-0.5 active:scale-95 transition min-w-[52px]" style="color:var(--text-sub)">
+        <i data-lucide="message-circle" class="w-5 h-5"></i>
+        <span class="absolute -top-1 right-1 w-4 h-3.5 rounded-full bg-red-500 text-white text-[8px] font-bold flex items-center justify-center">3</span>
+        <span class="text-[9.5px] font-medium">ជជែកផ្ទាល់</span>
+      </button>
+
+      
+      <button type="button" onclick="selectNav('Market'); scrollToEl('featuredSection');" data-nav="Market" class="nav-btn flex flex-col items-center gap-0.5 active:scale-95 transition min-w-[52px]" style="color:var(--text-sub)">
+        <i data-lucide="store" class="w-5 h-5"></i>
+        <span class="text-[9.5px] font-medium">ទីផ្សារ</span>
+      </button>
+      
+
+      <button type="button" onclick="selectNav('My Cart')" data-nav="My Cart" class="nav-btn relative flex flex-col items-center gap-0.5 active:scale-95 transition min-w-[52px]" style="color:var(--text-sub)">
+        <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+        <span id="navCartCount" class="absolute -top-1 right-1 w-4 h-3.5 rounded-full text-[8px] font-extrabold flex items-center justify-center" style="background:var(--accent);color:var(--on-accent)">2</span>
+        <span class="text-[9.5px] font-medium">កន្ត្រក</span>
+      </button>
+
+      <button type="button" onclick="selectNav('Me')" data-nav="Me" class="nav-btn flex flex-col items-center gap-0.5 active:scale-95 transition min-w-[52px]" style="color:var(--text-sub)">
+        <i data-lucide="user" class="w-5 h-5"></i>
+        <span class="text-[9.5px] font-medium">ខ្ញុំ</span>
+      </button>
+    </nav>
+  
+
+    </div>
+  </div>
+
+  <script>
+    const PRODUCTS = [
+      { id: 0, name: 'សំបកកង់ Michelin Pilot Sport 4 · 225/45 R17', shop: 'ហាងកង់ឡាន ភ្នំពេញ Pro', tier: 'ដៃគូ Pro', priority: true, price: 116.00, oldPrice: 145.00, discount: '-20%', addon: '+ ដំឡើងដល់ទីតាំង $12', img: './assets/figma_sample_tire.png' },
+      { id: 1, name: 'យ៉ាន់អាលុយមីញ៉ូម Forged 18" (ខ្មៅក្រឹប)', shop: 'Apex Wheel Studio', tier: 'ហាង Pro', priority: true, price: 480.00, oldPrice: null, discount: null, addon: '+ ដំឡើងនៅហាង $10', img: './assets/sampleProdImage.png' },
+      { id: 2, name: 'ចង្កូតស្ព័រ Carbon 350mm', shop: 'ដារ៉ា គ្រឿងបន្លាស់ឡាន', tier: 'ហាង Pro', priority: true, price: 115.00, oldPrice: null, discount: null, addon: 'ដឹកជញ្ជូន / យកតែទំនិញ', img: './assets/figma_sample_steering.png' },
+      { id: 3, name: 'សំបកកង់ Nexen 205/55 R16 (មួយឈុត 4)', shop: 'សុខា (ប្រកាសហ្វ្រី)', tier: 'ប្រកាសហ្វ្រី', priority: false, price: 160.00, oldPrice: null, discount: null, addon: 'ទំនាក់ទំនងហៅ ឬជជែកផ្ទាល់', img: './assets/figma_cat_accessories.png' },
+    ];
+
+    const SERVICES = [
+      { id: 0, title: 'ជាងជួសសោរឡាន 24ម៉ោង', provider: 'Master Key Auto KH · 1.4 គ.ម', badge: 'ទំនេរ 2/3', open: true, price: 'ចាប់ពី $15', img: './assets/figma_service_maintenance.png' },
+      { id: 1, title: 'ប្ដូរកង់ និងយ៉ាន់ដល់ទីតាំង', provider: 'ហាងកង់ឡាន ភ្នំពេញ Pro · 1.2 គ.ម', badge: 'ទំនេរ 3/4', open: true, price: 'ចាប់ពី $12', img: './assets/figma_service_install.png' },
+      { id: 2, title: 'ថ្លឹងកង់ឡាស៊ែរ 4 កង់', provider: 'Pro Align Garage · 2.1 គ.ម', badge: 'ពេញ 3/3', open: false, price: 'ចាប់ពី $25', img: './assets/figma_service_alignment.png' },
+    ];
+
+    const HORIZONTAL_SERVICES = false;
+    let activeShopFilter = 'All';
+    let productViewMode = 'grid';
+    let searchTerm = '';
+    let cartCount = 2;
+
+    function toggleSearch() {
+      const box = document.getElementById('searchDrawer');
+      if (!box) return;
+      const wasHidden = box.classList.contains('hidden');
+      box.classList.toggle('hidden');
+      if (wasHidden) {
+        const inp = document.getElementById('searchInput');
+        if (inp) inp.focus();
+      }
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const items = PRODUCTS.filter(p => {
+        const matchTab = activeShopFilter === 'All'
+          || (activeShopFilter === 'Discount' && p.discount)
+          || (activeShopFilter === 'Pro Shops' && p.priority)
+          || (activeShopFilter === 'Free Ads' && !p.priority);
+        const q = searchTerm.trim().toLowerCase();
+        const matchQ = !q || p.name.toLowerCase().includes(q) || p.shop.toLowerCase().includes(q);
+        return matchTab && matchQ;
+      });
+
+      if (productViewMode === 'list') {
+        grid.className = 'flex flex-col gap-2.5';
+        grid.innerHTML = items.map(p => `
+          <div class="app-card p-2 flex items-center gap-2.5 cursor-pointer active:scale-[0.99] transition backdrop-blur-md">
+            <div class="relative w-24 h-24 rounded-xl overflow-hidden bg-black/25 shrink-0">
+              <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover" />
+              ${p.discount ? `<span class="absolute top-1 left-1 text-[8.5px] font-extrabold px-1.5 py-0.5 rounded-full shadow" style="background:var(--discount-bg);color:var(--discount-text)">${p.discount}</span>` : ''}
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col justify-between h-24 py-0.5">
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[8.5px] font-bold px-1.5 py-0.5 rounded-full shrink-0" style="${p.priority ? 'background:rgba(216,174,74,0.16);color:var(--accent);border:1px solid rgba(216,174,74,0.35)' : 'background:rgba(255,255,255,0.08);color:#D4D4D8'}">${p.tier}</span>
+                  <span class="text-[9.5px] truncate" style="color:var(--text-sub)">${p.shop}</span>
+                </div>
+                <h3 class="text-[11px] font-bold leading-snug truncate mt-1">${p.name}</h3>
+                <p class="text-[9.5px] truncate font-medium" style="color:${p.priority ? 'var(--accent)' : 'var(--text-muted)'}">${p.addon}</p>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-baseline gap-1.5">
+                  <span class="text-[13px] font-extrabold" style="color:var(--accent)">$${p.price.toFixed(2)}</span>
+                  ${p.oldPrice ? `<span class="text-[10px] line-through" style="color:var(--text-muted)">$${p.oldPrice.toFixed(2)}</span>` : ''}
+                </div>
+                ${p.priority
+                  ? `<button type="button" onclick="incrementCart()" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold accent-btn active:scale-90 transition">+ កន្ត្រក</button>`
+                  : `<button type="button" class="px-2.5 py-1 rounded-lg text-[10px] font-bold border active:scale-90 transition" style="border-color:var(--card-border);color:var(--text-sub)">ហៅ</button>`
+                }
+              </div>
+            </div>
+          </div>
+        `).join('');
+        return;
+      }
+
+      grid.className = 'grid grid-cols-2 gap-2.5';
+      grid.innerHTML = items.map(p => `
+        <div class="app-card overflow-hidden flex flex-col justify-between cursor-pointer active:scale-[0.98] transition backdrop-blur-md">
+          <div>
+            <div class="relative h-28 overflow-hidden bg-black/25">
+              <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover" />
+              <span class="absolute top-1.5 left-1.5 text-[9px] font-bold px-1.5 py-0.5 rounded-full" style="${p.priority ? 'background:rgba(14,12,8,0.88);color:#F3D279;border:1px solid #C5962C' : 'background:rgba(14,12,8,0.78);color:#D4D4D8'}">${p.tier}</span>
+              ${p.discount ? `<span class="absolute top-1.5 right-1.5 text-[9px] font-extrabold px-1.5 py-0.5 rounded-full shadow" style="background:var(--discount-bg);color:var(--discount-text)">${p.discount}</span>` : ''}
+            </div>
+            <div class="p-2 pb-1">
+              <h3 class="text-[11px] font-bold leading-snug line-clamp-2 min-h-[30px]">${p.name}</h3>
+              <p class="text-[9.5px] truncate mt-0.5" style="color:var(--text-sub)">${p.shop}</p>
+              <p class="text-[9.5px] truncate font-medium" style="color:${p.priority ? 'var(--accent)' : 'var(--text-muted)'}">${p.addon}</p>
+            </div>
+          </div>
+          <div class="px-2 pb-2 pt-1 flex items-end justify-between gap-1">
+            <div>
+              <span class="text-[13px] font-extrabold leading-none" style="color:var(--accent)">$${p.price.toFixed(2)}</span>
+              ${p.oldPrice ? `<span class="block text-[9.5px] line-through" style="color:var(--text-muted)">$${p.oldPrice.toFixed(2)}</span>` : ''}
+            </div>
+            ${p.priority
+              ? `<button type="button" onclick="incrementCart()" class="px-2 py-1 rounded-lg text-[10px] font-extrabold accent-btn active:scale-90 transition">+ កន្ត្រក</button>`
+              : `<button type="button" class="px-2 py-1 rounded-lg text-[10px] font-bold border active:scale-90 transition" style="border-color:var(--card-border);color:var(--text-sub)">ហៅ</button>`
+            }
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setProductView(mode) {
+      productViewMode = mode;
+      const bg = document.getElementById('btnViewGrid');
+      const bl = document.getElementById('btnViewList');
+      bg.classList.toggle('view-btn-active', mode === 'grid');
+      bg.classList.toggle('view-btn-idle', mode !== 'grid');
+      bl.classList.toggle('view-btn-active', mode === 'list');
+      bl.classList.toggle('view-btn-idle', mode !== 'list');
+      renderProducts();
+    }
+
+    function renderServices() {
+      const list = document.getElementById('servicesList');
+      if (HORIZONTAL_SERVICES) {
+        list.innerHTML = SERVICES.map(s => `
+          <div class="app-card p-2.5 w-[235px] shrink-0 flex flex-col justify-between gap-2 cursor-pointer active:scale-[0.98] transition backdrop-blur-md">
+            <div class="flex items-center gap-2.5">
+              <img src="${s.img}" alt="${s.title}" class="w-11 h-11 rounded-xl object-cover shrink-0" />
+              <div class="min-w-0">
+                <p class="text-[11.5px] font-bold truncate">${s.title}</p>
+                <p class="text-[9.5px] truncate" style="color:var(--text-sub)">${s.provider}</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-1.5 border-t border-white/10">
+              <span class="text-[9px] font-bold px-2 py-0.5 rounded-full ${s.open ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/35' : 'bg-red-500/15 text-red-400 border border-red-500/35'}">${s.badge}</span>
+              <span class="text-[10.5px] font-bold" style="color:var(--accent)">${s.price}</span>
+            </div>
+          </div>
+        `).join('');
+        return;
+      }
+
+      list.innerHTML = SERVICES.map(s => `
+        <div class="app-card p-2.5 flex items-center gap-2.5 cursor-pointer active:scale-[0.99] transition backdrop-blur-md">
+          <img src="${s.img}" alt="${s.title}" class="w-12 h-12 rounded-xl object-cover shrink-0" />
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-bold truncate">${s.title}</p>
+            <p class="text-[10px] truncate" style="color:var(--text-sub)">${s.provider}</p>
+            <div class="flex items-center gap-1.5 mt-1">
+              <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full ${s.open ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/35' : 'bg-red-500/15 text-red-400 border border-red-500/35'}">${s.badge}</span>
+              <span class="text-[10px] font-bold" style="color:var(--accent)">${s.price}</span>
+            </div>
+          </div>
+          <button type="button" class="w-9 h-9 rounded-full ${s.open ? 'accent-btn' : 'bg-zinc-500/20'} flex items-center justify-center shrink-0 shadow active:scale-90 transition">
+            <i data-lucide="phone" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function setShopFilter(tab) {
+      activeShopFilter = tab;
+      document.querySelectorAll('.shop-tab').forEach(btn => {
+        const active = btn.dataset.shopTab === tab;
+        btn.style.background = active ? 'var(--accent)' : 'var(--card-bg)';
+        btn.style.color = active ? 'var(--on-accent)' : 'var(--text-sub)';
+        btn.style.border = active ? 'none' : '1px solid var(--card-border)';
+      });
+      renderProducts();
+    }
+
+    function setMapFilter(tab) {
+      document.querySelectorAll('.map-tab').forEach(btn => {
+        const active = btn.dataset.mapTab === tab;
+        btn.style.background = active ? 'var(--accent)' : 'var(--card-elevated)';
+        btn.style.color = active ? 'var(--on-accent)' : 'var(--text-sub)';
+      });
+      document.getElementById('mapPinService').style.display = tab === 'Products' ? 'none' : 'flex';
+      document.getElementById('mapPinShop').style.display = tab === 'Services' ? 'none' : 'flex';
+    }
+
+    function selectMapSpot(name, detail, ctaLabel) {
+      document.getElementById('mapInfoText').innerHTML = '<strong>' + name + '</strong> · ' + detail;
+      document.getElementById('mapInfoCta').textContent = ctaLabel;
+    }
+
+    function handleSearch(val) { searchTerm = val; renderProducts(); }
+
+    function incrementCart() {
+      cartCount++;
+      document.getElementById('navCartCount').textContent = cartCount;
+    }
+
+    function selectNav(name) {
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.style.color = b.dataset.nav === name ? 'var(--accent)' : 'var(--text-sub)';
+      });
+    }
+
+    function scrollToTop() { document.getElementById('mainScroll').scrollTo({ top: 0, behavior: 'smooth' }); }
+    function scrollToEl(id) { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+
+    let countdownSec = 2 * 3600 + 45 * 60 + 18;
+    setInterval(() => {
+      if (countdownSec > 0) countdownSec--;
+      const h = String(Math.floor(countdownSec / 3600)).padStart(2, '0');
+      const m = String(Math.floor((countdownSec % 3600) / 60)).padStart(2, '0');
+      const s = String(countdownSec % 60).padStart(2, '0');
+      const eh = document.getElementById('timerH');
+      if (eh) { eh.textContent = h; document.getElementById('timerM').textContent = m; document.getElementById('timerS').textContent = s; }
+    }, 1000);
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('search') === 'open') toggleSearch();
+      if (params.get('view') === 'list') setProductView('list');
+      else if (params.get('view') === 'grid') setProductView('grid');
+      else renderProducts();
+      renderServices();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
