@@ -193,7 +193,7 @@
     
 
       <!-- MAIN SCROLLABLE HOME FEED -->
-      <main id="mainScroll" class="relative z-10 flex-1 overflow-y-auto no-scrollbar px-4 pt-3 pb-24 space-y-4">
+      <main id="mainScroll" class="relative z-10 flex-1 overflow-y-auto no-scrollbar px-4 pt-4 pb-28 space-y-6">
         
       <!-- 1. Slim Satin-Wave Gold VIP Banner (Black LH Logo on Molten Gold!) -->
       <section class="relative rounded-2xl overflow-hidden border border-[#F4DCA0]/75 shadow-xl">
@@ -249,12 +249,12 @@
 
       <!-- 3. FEATURED PRODUCTS IMMEDIATELY ABOVE THE FOLD! -->
       
-    <section id="featuredSection" class="space-y-2.5">
+    <section id="featuredSection" class="pt-5 border-t space-y-3.5" style="border-color:var(--header-border)">
       
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-1.5">
           <span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold" style="background:var(--discount-bg);color:var(--discount-text)">-20%</span>
-          <h2 class="text-[13px] font-bold" style="color:var(--accent)">ផលិតផលពេញនិយម</h2>
+          <h2 class="text-[13.5px] font-bold" style="color:var(--accent)">ផលិតផលពេញនិយម</h2>
         </div>
         <div class="flex items-center gap-1 text-[9.5px] font-extrabold">
           <span id="timerH" class="px-1.5 py-0.5 rounded" style="background:var(--accent);color:var(--on-accent)">02</span>
@@ -285,18 +285,18 @@
         </div>
       </div>
 
-      <div id="productGrid" class="grid grid-cols-2 gap-2.5"></div>
+      <div id="productGrid" class="grid grid-cols-2 gap-3"></div>
     </section>
   
 
       <!-- 4. Horizontal Swiping Priority Services -->
       
-    <section id="servicesSection" class="space-y-2.5">
+    <section id="servicesSection" class="pt-5 border-t space-y-3" style="border-color:var(--header-border)">
       <div class="flex items-center justify-between">
-        <h2 class="text-[13px] font-bold" style="color:var(--accent)">សេវាកម្មអាទិភាព</h2>
+        <h2 class="text-[13.5px] font-bold tracking-wide" style="color:var(--accent)">សេវាកម្មអាទិភាព</h2>
         <span class="text-[10px] font-semibold" style="color:var(--text-sub)">ស្ថានភាពទំនេរ</span>
       </div>
-      <div id="servicesList" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1"></div>
+      <div id="servicesList" class="flex gap-3 overflow-x-auto no-scrollbar pb-1"></div>
     </section>
   
 
@@ -441,7 +441,7 @@
       });
 
       if (productViewMode === 'list') {
-        grid.className = 'flex flex-col gap-2.5';
+        grid.className = 'flex flex-col gap-3';
         grid.innerHTML = items.map(p => `
           <div class="app-card p-2 flex items-center gap-2.5 cursor-pointer active:scale-[0.99] transition backdrop-blur-md">
             <div class="relative w-24 h-24 rounded-xl overflow-hidden bg-black/25 shrink-0">
@@ -473,7 +473,7 @@
         return;
       }
 
-      grid.className = 'grid grid-cols-2 gap-2.5';
+      grid.className = 'grid grid-cols-2 gap-3';
       grid.innerHTML = items.map(p => `
         <div class="app-card overflow-hidden flex flex-col justify-between cursor-pointer active:scale-[0.98] transition backdrop-blur-md">
           <div>
@@ -550,6 +550,15 @@
           </button>
         </div>
       `).join('');
+    }
+
+    function selectSubCat(btn) {
+      document.querySelectorAll('.subcat-pill').forEach(p => {
+        p.style.borderColor = 'rgba(197,150,44,0.38)';
+        p.style.background = 'linear-gradient(145deg, rgba(22,19,14,0.95), rgba(12,11,8,0.98))';
+      });
+      btn.style.borderColor = '#DFB758';
+      btn.style.background = 'linear-gradient(145deg, rgba(44,34,16,0.95), rgba(22,18,10,0.98))';
     }
 
     function setShopFilter(tab) {
