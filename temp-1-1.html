@@ -360,16 +360,25 @@
         </div>
       </div>
 
-      <div id="productGrid" class="grid grid-cols-2 gap-2.5"></div>
+      <div id="productGrid" class="flex overflow-x-auto no-scrollbar gap-2.5 -mx-2.5 px-2.5 pb-1"></div>
     </section>
   
       
-    <section id="servicesSection" class="pt-4 border-t space-y-2.5" style="border-color:var(--header-border)">
-      <div class="flex items-center justify-between">
+    <section id="servicesSection" class="pt-4 border-t space-y-3" style="border-color:var(--header-border)">
+      <div class="flex items-center justify-between gap-2">
         <h2 class="text-[13.5px] font-bold tracking-wide" style="color:var(--accent)">សេវាកម្មអាទិភាព</h2>
-        <span class="text-[10px] font-semibold" style="color:var(--text-sub)">ស្ថានភាពទំនេរ</span>
+
+        <div class="inline-flex items-center p-0.5 rounded-lg border shrink-0" style="background:var(--card-bg);border-color:var(--card-border)">
+          <button id="btnSvcGrid" type="button" onclick="setServiceView('grid')" class="view-btn-active w-7 h-6 rounded-md flex items-center justify-center active:scale-90 transition-transform" title="មើលជាក្រឡា" aria-label="មើលជាក្រឡា">
+            <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+          </button>
+          <button id="btnSvcList" type="button" onclick="setServiceView('list')" class="view-btn-idle w-7 h-6 rounded-md flex items-center justify-center active:scale-90 transition-transform" title="មើលជាបញ្ជី" aria-label="មើលជាបញ្ជី">
+            <i data-lucide="list" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
       </div>
-      <div id="servicesList" class="space-y-2"></div>
+
+      <div id="servicesList" class="flex overflow-x-auto no-scrollbar gap-2.5 -mx-2.5 px-2.5 pb-1"></div>
     </section>
   
     
@@ -414,21 +423,22 @@
 
   <script>
     const PRODUCTS = [
-      { id: 0, name: 'សំបកកង់ Michelin Pilot Sport 4 · 225/45 R17', shop: 'ហាងកង់ឡាន ភ្នំពេញ Pro', tier: 'ដៃគូ Pro', priority: true, price: 116.00, oldPrice: 145.00, discount: '-20%', addon: '+ ដំឡើងដល់ទីតាំង $12', img: './assets/figma_sample_tire.png' },
-      { id: 1, name: 'យ៉ាន់អាលុយមីញ៉ូម Forged 18" (ខ្មៅក្រឹប)', shop: 'Apex Wheel Studio', tier: 'ហាង Pro', priority: true, price: 480.00, oldPrice: null, discount: null, addon: '+ ដំឡើងនៅហាង $10', img: './assets/sampleProdImage.png' },
-      { id: 2, name: 'ចង្កូតស្ព័រ Carbon 350mm', shop: 'ដារ៉ា គ្រឿងបន្លាស់ឡាន', tier: 'ហាង Pro', priority: true, price: 115.00, oldPrice: null, discount: null, addon: 'ដឹកជញ្ជូន / យកតែទំនិញ', img: './assets/figma_sample_steering.png' },
-      { id: 3, name: 'សំបកកង់ Nexen 205/55 R16 (មួយឈុត 4)', shop: 'សុខា (ប្រកាសហ្វ្រី)', tier: 'ប្រកាសហ្វ្រី', priority: false, price: 160.00, oldPrice: null, discount: null, addon: 'ទំនាក់ទំនងហៅ ឬជជែកផ្ទាល់', img: './assets/figma_cat_accessories.png' },
+      { id: 0, name: 'សំបកកង់ Michelin Pilot Sport 4 · 225/45 R17', shop: 'ហាងកង់ឡាន ភ្នំពេញ Pro', tag: 'ដំឡើងដល់ទីតាំង', priority: true, price: 116.00, oldPrice: 145.00, discount: '-20%', rating: '4.9', sold: 128, img: './assets/figma_sample_tire.png' },
+      { id: 1, name: 'យ៉ាន់អាលុយមីញ៉ូម Forged 18" (ខ្មៅក្រឹប)', shop: 'Apex Wheel Studio', tag: 'ហាងផ្លូវការ', priority: true, price: 480.00, oldPrice: null, discount: null, rating: '4.8', sold: 64, img: './assets/sampleProdImage.png' },
+      { id: 2, name: 'ចង្កូតស្ព័រ Carbon 350mm', shop: 'សុខា (ប្រកាសហ្វ្រី)', tag: 'ប្រកាសហ្វ្រី', priority: false, price: 115.00, oldPrice: null, discount: null, rating: '4.7', sold: 19, img: './assets/figma_sample_steering.png' },
+      { id: 3, name: 'សំបកកង់ Nexen 205/55 R16 (មួយឈុត 4)', shop: 'ដារ៉ា (ប្រកាសហ្វ្រី)', tag: 'ប្រកាសហ្វ្រី', priority: false, price: 160.00, oldPrice: null, discount: null, rating: '4.6', sold: 8, img: './assets/figma_cat_accessories.png' },
     ];
 
     const SERVICES = [
-      { id: 0, title: 'ជាងជួសសោរឡាន 24ម៉ោង', provider: 'Master Key Auto KH · 1.4 គ.ម', badge: 'ទំនេរ 2/3', open: true, price: 'ចាប់ពី $15', img: './assets/figma_service_maintenance.png' },
-      { id: 1, title: 'ប្ដូរកង់ និងយ៉ាន់ដល់ទីតាំង', provider: 'ហាងកង់ឡាន ភ្នំពេញ Pro · 1.2 គ.ម', badge: 'ទំនេរ 3/4', open: true, price: 'ចាប់ពី $12', img: './assets/figma_service_install.png' },
-      { id: 2, title: 'ថ្លឹងកង់ឡាស៊ែរ 4 កង់', provider: 'Pro Align Garage · 2.1 គ.ម', badge: 'ពេញ 3/3', open: false, price: 'ចាប់ពី $25', img: './assets/figma_service_alignment.png' },
+      { id: 0, title: 'ជាងជួសសោរឡាន 24ម៉ោង', provider: 'Master Key Auto KH', dist: '1.4 គ.ម', badge: 'ទំនេរ 2/3', tag: 'សេវា 24 ម៉ោង', open: true, isPro: true, price: 'ចាប់ពី $15', rating: '4.9', img: './assets/figma_service_maintenance.png', imgPos: 'object-center' },
+      { id: 1, title: 'ប្ដូរកង់ និងយ៉ាន់ដល់ទីតាំង', provider: 'ភ្នំពេញ Pro Wheel', dist: '1.2 គ.ម', badge: 'ទំនេរ 3/4', tag: 'ដល់ទីតាំង', open: true, isPro: true, price: 'ចាប់ពី $12', rating: '4.8', img: './assets/figma_service_install.png', imgPos: 'object-center' },
+      { id: 2, title: 'ថ្លឹងកង់ឡាស៊ែរ 4 កង់', provider: 'Pro Align Garage', dist: '2.1 គ.ម', badge: 'ពេញ 3/3', tag: 'ហាង Pro', open: false, isPro: true, price: 'ចាប់ពី $25', rating: '4.7', img: './assets/figma_service_alignment.png', imgPos: 'object-center' },
+      { id: 3, title: 'ប្ដូរប្រេងម៉ាស៊ីន និងហ្វ្រាំង', provider: 'ដារ៉ា ថែទាំឡាន', dist: '2.4 គ.ម', badge: null, tag: 'ប្រកាសហ្វ្រី', open: false, isPro: false, price: 'ចាប់ពី $10', rating: '4.6', img: './assets/banner_oil_parts.jpg', imgPos: 'object-right' },
     ];
 
-    const HORIZONTAL_SERVICES = false;
     let activeShopFilter = 'All';
     let productViewMode = 'grid';
+    let serviceViewMode = 'grid';
     let searchTerm = '';
     let cartCount = 2;
 
@@ -453,62 +463,68 @@
         grid.className = 'flex flex-col gap-2.5';
         grid.innerHTML = items.map(p => `
           <div class="app-card p-2 flex items-center gap-2.5 cursor-pointer active:scale-[0.99] transition backdrop-blur-md">
-            <div class="relative w-24 h-24 rounded-xl overflow-hidden bg-black/25 shrink-0">
+            <div class="relative w-24 h-24 rounded-xl overflow-hidden bg-black/30 shrink-0">
               <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover" />
               ${p.discount ? `<span class="absolute top-1 left-1 text-[8.5px] font-extrabold px-1.5 py-0.5 rounded-full shadow" style="background:var(--discount-bg);color:var(--discount-text)">${p.discount}</span>` : ''}
             </div>
             <div class="flex-1 min-w-0 flex flex-col justify-between h-24 py-0.5">
               <div>
-                <div class="flex items-center gap-1.5">
-                  <span class="text-[8.5px] font-bold px-1.5 py-0.5 rounded-full shrink-0" style="${p.priority ? 'background:rgba(216,174,74,0.16);color:var(--accent);border:1px solid rgba(216,174,74,0.35)' : 'background:rgba(255,255,255,0.08);color:#D4D4D8'}">${p.tier}</span>
-                  <span class="text-[9.5px] truncate" style="color:var(--text-sub)">${p.shop}</span>
+                <h3 class="text-[11.5px] font-bold leading-snug truncate text-[#FAF3E3]">${p.name}</h3>
+                <div class="flex items-center gap-1.5 mt-1">
+                  <span class="text-[10px] font-semibold" style="color:#E8BE5A">★ ${p.rating}</span>
+                  <span class="text-[10px]" style="color:var(--text-sub)">· លក់បាន ${p.sold}</span>
                 </div>
-                <h3 class="text-[11px] font-bold leading-snug truncate mt-1">${p.name}</h3>
-                <p class="text-[9.5px] truncate font-medium" style="color:${p.priority ? 'var(--accent)' : 'var(--text-muted)'}">${p.addon}</p>
+                <span class="inline-block mt-1 text-[9px] font-semibold px-2 py-0.5 rounded-md" style="${p.priority ? 'background:rgba(216,174,74,0.14);color:#E8BE5A' : 'background:rgba(255,255,255,0.08);color:#CFC6B4'}">${p.tag}</span>
               </div>
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-baseline gap-1.5">
-                  <span class="text-[13px] font-extrabold" style="color:var(--accent)">$${p.price.toFixed(2)}</span>
+                  <span class="text-[13.5px] font-extrabold" style="color:var(--accent)">$${p.price.toFixed(2)}</span>
                   ${p.oldPrice ? `<span class="text-[10px] line-through" style="color:var(--text-muted)">$${p.oldPrice.toFixed(2)}</span>` : ''}
                 </div>
                 ${p.priority
-                  ? `<button type="button" onclick="incrementCart()" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold accent-btn active:scale-90 transition">+ កន្ត្រក</button>`
-                  : `<button type="button" class="px-2.5 py-1 rounded-lg text-[10px] font-bold border active:scale-90 transition" style="border-color:var(--card-border);color:var(--text-sub)">ហៅ</button>`
+                  ? `<button type="button" onclick="incrementCart()" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold accent-btn inline-flex items-center gap-1 active:scale-90 transition"><i data-lucide="shopping-cart" class="w-3 h-3"></i>បញ្ចូលកន្ត្រក</button>`
+                  : `<button type="button" class="px-3 py-1 rounded-lg text-[10px] font-bold border active:scale-90 transition" style="border-color:var(--card-border);color:var(--text-main);background:rgba(255,255,255,0.04)">ចូលមើល</button>`
                 }
               </div>
             </div>
           </div>
         `).join('');
+        if (window.lucide) lucide.createIcons();
         return;
       }
 
-      grid.className = 'grid grid-cols-2 gap-2.5';
+      grid.className = 'flex overflow-x-auto no-scrollbar gap-2.5 -mx-2.5 px-2.5 pb-1';
       grid.innerHTML = items.map(p => `
-        <div class="app-card overflow-hidden flex flex-col justify-between cursor-pointer active:scale-[0.98] transition backdrop-blur-md">
+        <div class="app-card w-[154px] shrink-0 overflow-hidden flex flex-col justify-between cursor-pointer active:scale-[0.98] transition backdrop-blur-md">
           <div>
-            <div class="relative h-28 overflow-hidden bg-black/25">
+            <div class="relative h-[108px] overflow-hidden bg-black/30">
               <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover" />
-              <span class="absolute top-1.5 left-1.5 text-[9px] font-bold px-1.5 py-0.5 rounded-full" style="${p.priority ? 'background:rgba(14,12,8,0.88);color:#F3D279;border:1px solid #C5962C' : 'background:rgba(14,12,8,0.78);color:#D4D4D8'}">${p.tier}</span>
               ${p.discount ? `<span class="absolute top-1.5 right-1.5 text-[9px] font-extrabold px-1.5 py-0.5 rounded-full shadow" style="background:var(--discount-bg);color:var(--discount-text)">${p.discount}</span>` : ''}
             </div>
-            <div class="p-2 pb-1">
-              <h3 class="text-[11px] font-bold leading-snug line-clamp-2 min-h-[30px]">${p.name}</h3>
-              <p class="text-[9.5px] truncate mt-0.5" style="color:var(--text-sub)">${p.shop}</p>
-              <p class="text-[9.5px] truncate font-medium" style="color:${p.priority ? 'var(--accent)' : 'var(--text-muted)'}">${p.addon}</p>
+            <div class="p-2.5 pb-2 space-y-1">
+              <h3 class="text-[11px] font-bold leading-snug line-clamp-2 min-h-[30px] text-[#FAF3E3]">${p.name}</h3>
+              <div class="flex items-baseline gap-1.5">
+                <span class="text-[13.5px] font-extrabold leading-none" style="color:var(--accent)">$${p.price.toFixed(2)}</span>
+                ${p.oldPrice ? `<span class="text-[9.5px] line-through" style="color:var(--text-muted)">$${p.oldPrice.toFixed(2)}</span>` : ''}
+              </div>
+              <div class="flex items-center gap-1 text-[9.5px]">
+                <span class="font-semibold" style="color:#E8BE5A">★ ${p.rating}</span>
+                <span style="color:var(--text-sub)">· លក់បាន ${p.sold}</span>
+              </div>
+              <div class="pt-0.5">
+                <span class="inline-block text-[9px] font-semibold px-2 py-0.5 rounded-md" style="${p.priority ? 'background:rgba(216,174,74,0.14);color:#E8BE5A' : 'background:rgba(255,255,255,0.08);color:#CFC6B4'}">${p.tag}</span>
+              </div>
             </div>
           </div>
-          <div class="px-2 pb-2 pt-1 flex items-end justify-between gap-1">
-            <div>
-              <span class="text-[13px] font-extrabold leading-none" style="color:var(--accent)">$${p.price.toFixed(2)}</span>
-              ${p.oldPrice ? `<span class="block text-[9.5px] line-through" style="color:var(--text-muted)">$${p.oldPrice.toFixed(2)}</span>` : ''}
-            </div>
+          <div class="px-2.5 pb-2.5 pt-0.5">
             ${p.priority
-              ? `<button type="button" onclick="incrementCart()" class="px-2 py-1 rounded-lg text-[10px] font-extrabold accent-btn active:scale-90 transition">+ កន្ត្រក</button>`
-              : `<button type="button" class="px-2 py-1 rounded-lg text-[10px] font-bold border active:scale-90 transition" style="border-color:var(--card-border);color:var(--text-sub)">ហៅ</button>`
+              ? `<button type="button" onclick="incrementCart()" class="w-full h-8 rounded-lg text-[10px] font-extrabold accent-btn flex items-center justify-center gap-1.5 shadow active:scale-95 transition"><i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i><span>បញ្ចូលកន្ត្រក</span></button>`
+              : `<button type="button" class="w-full h-8 rounded-lg text-[10.5px] font-bold border flex items-center justify-center gap-1 active:scale-95 transition" style="border-color:var(--card-border);color:var(--text-main);background:rgba(255,255,255,0.04)"><span>ចូលមើល</span></button>`
             }
           </div>
         </div>
       `).join('');
+      if (window.lucide) lucide.createIcons();
     }
 
     function setProductView(mode) {
@@ -524,41 +540,76 @@
 
     function renderServices() {
       const list = document.getElementById('servicesList');
-      if (HORIZONTAL_SERVICES) {
+      if (serviceViewMode === 'list') {
+        list.className = 'flex flex-col gap-2.5';
         list.innerHTML = SERVICES.map(s => `
-          <div class="app-card p-2.5 w-[235px] shrink-0 flex flex-col justify-between gap-2 cursor-pointer active:scale-[0.98] transition backdrop-blur-md">
-            <div class="flex items-center gap-2.5">
-              <img src="${s.img}" alt="${s.title}" class="w-11 h-11 rounded-xl object-cover shrink-0" />
-              <div class="min-w-0">
-                <p class="text-[11.5px] font-bold truncate">${s.title}</p>
-                <p class="text-[9.5px] truncate" style="color:var(--text-sub)">${s.provider}</p>
+          <div class="app-card p-2 flex items-center gap-2.5 cursor-pointer active:scale-[0.99] transition backdrop-blur-md">
+            <img src="${s.img}" alt="${s.title}" class="w-20 h-20 rounded-xl object-cover ${s.imgPos || 'object-center'} shrink-0 bg-black/30" />
+            <div class="flex-1 min-w-0 flex flex-col justify-between h-20 py-0.5">
+              <div>
+                <h3 class="text-[11.5px] font-bold truncate text-[#FAF3E3]">${s.title}</h3>
+                <p class="text-[10px] truncate mt-0.5" style="color:var(--text-sub)">${s.provider} · ${s.dist}</p>
               </div>
-            </div>
-            <div class="flex items-center justify-between pt-1.5 border-t border-white/10">
-              <span class="text-[9px] font-bold px-2 py-0.5 rounded-full ${s.open ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/35' : 'bg-red-500/15 text-red-400 border border-red-500/35'}">${s.badge}</span>
-              <span class="text-[10.5px] font-bold" style="color:var(--accent)">${s.price}</span>
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="text-[11.5px] font-extrabold shrink-0" style="color:var(--accent)">${s.price}</span>
+                  ${s.badge
+                    ? `<span class="text-[8.5px] font-bold px-1.5 py-0.5 rounded-md shrink-0 ${s.open ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/35' : 'bg-red-500/15 text-red-400 border border-red-500/35'}">${s.badge}</span>`
+                    : `<span class="text-[8.5px] font-semibold px-1.5 py-0.5 rounded-md shrink-0" style="background:rgba(255,255,255,0.08);color:#CFC6B4">${s.tag}</span>`
+                  }
+                </div>
+                ${s.isPro && s.open
+                  ? `<button type="button" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold accent-btn inline-flex items-center gap-1 shrink-0 active:scale-90 transition"><i data-lucide="phone" class="w-3 h-3"></i>ហៅផ្ទាល់</button>`
+                  : `<button type="button" class="px-3 py-1 rounded-lg text-[10px] font-bold border shrink-0 active:scale-90 transition" style="border-color:var(--card-border);color:var(--text-main);background:rgba(255,255,255,0.04)">ចូលមើល</button>`
+                }
+              </div>
             </div>
           </div>
         `).join('');
+        if (window.lucide) lucide.createIcons();
         return;
       }
 
+      list.className = 'flex overflow-x-auto no-scrollbar gap-2.5 -mx-2.5 px-2.5 pb-1';
       list.innerHTML = SERVICES.map(s => `
-        <div class="app-card p-2.5 flex items-center gap-2.5 cursor-pointer active:scale-[0.99] transition backdrop-blur-md">
-          <img src="${s.img}" alt="${s.title}" class="w-12 h-12 rounded-xl object-cover shrink-0" />
-          <div class="flex-1 min-w-0">
-            <p class="text-xs font-bold truncate">${s.title}</p>
-            <p class="text-[10px] truncate" style="color:var(--text-sub)">${s.provider}</p>
-            <div class="flex items-center gap-1.5 mt-1">
-              <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full ${s.open ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/35' : 'bg-red-500/15 text-red-400 border border-red-500/35'}">${s.badge}</span>
-              <span class="text-[10px] font-bold" style="color:var(--accent)">${s.price}</span>
+        <div class="app-card w-[154px] shrink-0 overflow-hidden flex flex-col justify-between cursor-pointer active:scale-[0.98] transition backdrop-blur-md">
+          <div>
+            <div class="relative h-[104px] overflow-hidden bg-black/30">
+              <img src="${s.img}" alt="${s.title}" class="w-full h-full object-cover ${s.imgPos || 'object-center'}" />
+              ${s.badge ? `<span class="absolute top-1.5 left-1.5 text-[8.5px] font-bold px-1.5 py-0.5 rounded-full backdrop-blur-md ${s.open ? 'bg-emerald-950/85 text-emerald-300 border border-emerald-400/40' : 'bg-red-950/85 text-red-300 border border-red-400/40'}">${s.badge}</span>` : ''}
+            </div>
+            <div class="p-2.5 pb-2 space-y-1">
+              <h3 class="text-[11px] font-bold leading-snug line-clamp-2 min-h-[30px] text-[#FAF3E3]">${s.title}</h3>
+              <div class="flex items-baseline justify-between gap-1">
+                <span class="text-[12px] font-extrabold leading-none" style="color:var(--accent)">${s.price}</span>
+                <span class="text-[9.5px] shrink-0" style="color:var(--text-sub)">${s.dist}</span>
+              </div>
+              <p class="text-[9.5px] truncate" style="color:var(--text-sub)">★ ${s.rating} · ${s.provider}</p>
+              <div class="pt-0.5">
+                <span class="inline-block text-[9px] font-semibold px-2 py-0.5 rounded-md" style="${s.isPro ? 'background:rgba(216,174,74,0.14);color:#E8BE5A' : 'background:rgba(255,255,255,0.08);color:#CFC6B4'}">${s.tag}</span>
+              </div>
             </div>
           </div>
-          <button type="button" class="w-9 h-9 rounded-full ${s.open ? 'accent-btn' : 'bg-zinc-500/20'} flex items-center justify-center shrink-0 shadow active:scale-90 transition">
-            <i data-lucide="phone" class="w-4 h-4"></i>
-          </button>
+          <div class="px-2.5 pb-2.5 pt-0.5">
+            ${s.isPro && s.open
+              ? `<button type="button" class="w-full h-8 rounded-lg text-[10px] font-extrabold accent-btn flex items-center justify-center gap-1.5 shadow active:scale-95 transition"><i data-lucide="phone" class="w-3.5 h-3.5"></i><span>ហៅផ្ទាល់</span></button>`
+              : `<button type="button" class="w-full h-8 rounded-lg text-[10.5px] font-bold border flex items-center justify-center gap-1 active:scale-95 transition" style="border-color:var(--card-border);color:var(--text-main);background:rgba(255,255,255,0.04)"><span>ចូលមើល</span></button>`
+            }
+          </div>
         </div>
       `).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function setServiceView(mode) {
+      serviceViewMode = mode;
+      const bg = document.getElementById('btnSvcGrid');
+      const bl = document.getElementById('btnSvcList');
+      bg.classList.toggle('view-btn-active', mode === 'grid');
+      bg.classList.toggle('view-btn-idle', mode !== 'grid');
+      bl.classList.toggle('view-btn-active', mode === 'list');
+      bl.classList.toggle('view-btn-idle', mode !== 'list');
+      renderServices();
     }
 
     let bannerIdx = 0;
