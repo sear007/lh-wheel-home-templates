@@ -21,7 +21,7 @@
   <style>
     :root {
       --screen-bg: #09090A;
-      --header-bg: linear-gradient(180deg, rgba(10, 9, 7, 0.62) 0%, rgba(10, 9, 7, 0.14) 100%);
+      --header-bg: transparent;
       --header-border: rgba(216, 174, 74, 0.14);
       --card-bg: #14120E;
       --card-elevated: #1E1A13;
@@ -35,14 +35,14 @@
       --text-main: #F6F0E2;
       --text-sub: #B8AD95;
       --text-muted: #7F7663;
-      --input-bg: rgba(18, 16, 12, 0.92);
+      --input-bg: rgba(18, 16, 12, 0.88);
       --nav-bg: rgba(10, 9, 8, 0.96);
       --map-bg: #0F100E;
       --map-grid: rgba(216, 174, 74, 0.08);
       --discount-bg: #D9383A;
       --discount-text: #FFFFFF;
-      --radius-card: 18px;
-      --radius-tile: 16px;
+      --radius-card: 16px;
+      --radius-tile: 14px;
       --shadow-card: 0 10px 26px rgba(0, 0, 0, 0.52);
     }
 
@@ -63,9 +63,9 @@
     .art-backdrop { background-image: url('./assets/luxury_gold_bg.png'); background-size: cover; background-position: top center; }
     
     .app-header {
-      background: var(--header-bg);
-      border-bottom: 1px solid var(--header-border);
-      backdrop-filter: blur(12px);
+      background: transparent;
+      border-bottom: none;
+      backdrop-filter: none;
     }
     .app-card {
       background: var(--card-bg);
@@ -84,8 +84,12 @@
     .app-tile:active { transform: scale(0.95); }
     .app-input {
       background: var(--input-bg);
-      border: 1px solid var(--card-border);
+      border: 1px solid rgba(216, 174, 74, 0.36);
       color: var(--text-main);
+    }
+    #searchInput::placeholder {
+      color: #A89C84;
+      opacity: 1;
     }
     .app-nav {
       background: var(--nav-bg);
@@ -136,10 +140,10 @@
 
     <!-- Inner Mobile App Screen -->
     <div class="app-screen art-backdrop  relative flex-1 w-full rounded-[36px] overflow-hidden flex flex-col">
-      <div class="absolute inset-0 bg-gradient-to-b from-black/18 via-[#09090A]/76 to-[#09090A] pointer-events-none"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-black/15 via-[#09090A]/75 to-[#09090A] pointer-events-none"></div>
 
       <!-- Status Bar -->
-      <div class="relative z-20 h-11 px-6 pt-2 flex items-center justify-between text-[11px] font-semibold text-white/90 shrink-0 select-none">
+      <div class="relative z-20 h-11 px-5 pt-2 flex items-center justify-between text-[11px] font-semibold text-white/90 shrink-0 select-none">
         <span>9:41</span>
         <div class="flex items-center gap-1.5">
           <i data-lucide="signal" class="w-3.5 h-3.5"></i>
@@ -150,56 +154,43 @@
         </div>
       </div>
 
-      <!-- 1. UNIQUE HEADER (NO FLAG, SEARCH HIDDEN BY DEFAULT!) -->
-      
-      <header class="app-header relative z-20 px-4 pt-1 pb-2.5 shrink-0">
-        <div class="flex items-center justify-between gap-2">
-          <button type="button" class="flex items-center gap-2.5 min-w-0 text-left active:opacity-80 transition">
-            <div class="w-9 h-9 rounded-full overflow-hidden shrink-0 border-2" style="border-color:var(--accent)">
-              <img src="./assets/figma_profile_avatar.png" alt="សុខា វណ្ណ" class="w-full h-full object-cover" />
-            </div>
-            <div class="min-w-0">
-              <p class="text-[10px] leading-none" style="color:var(--text-sub)">សួស្តីពេលព្រឹក!</p>
-              <h1 class="text-[14px] font-bold truncate mt-0.5 text-white">សុខា វណ្ណ</h1>
-            </div>
+      <!-- 1. TRANSPARENT TOP APP BAR (SEARCH INPUT INSIDE SINGLE-ROW APP BAR, NO SEPARATOR LINE, NARROW MARGIN) -->
+      <header class="app-header relative z-20 px-2.5 pt-1.5 pb-1.5 shrink-0">
+        <div class="flex items-center gap-2">
+          <!-- Profile Avatar -->
+          <button type="button" class="w-9 h-9 rounded-full overflow-hidden shrink-0 border-[1.5px] active:scale-95 transition shadow-[0_4px_12px_rgba(0,0,0,0.45)]" style="border-color:var(--accent)" aria-label="ប្រវត្តិរូប">
+            <img src="./assets/figma_profile_avatar.png" alt="សុខា វណ្ណ" class="w-full h-full object-cover" />
           </button>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" onclick="toggleSearch()" class="w-8 h-8 rounded-lg flex items-center justify-center border active:scale-90 transition" style="background:rgba(18,16,12,0.8);border-color:var(--card-border)" aria-label="ស្វែងរក">
-              <i data-lucide="search" class="w-4 h-4" style="color:var(--accent)"></i>
-            </button>
-            <button type="button" class="relative w-8 h-8 rounded-lg flex items-center justify-center border active:scale-90 transition" style="background:rgba(18,16,12,0.8);border-color:var(--card-border)" aria-label="ការជូនដំណឹង">
-              <i data-lucide="bell" class="w-4 h-4" style="color:var(--accent)"></i>
-              <span class="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-red-500 text-white text-[8px] font-bold flex items-center justify-center">2</span>
+
+          <!-- Full-Width Flex Search Input + Image Scan Inside App Bar -->
+          <div id="searchDrawer" class="flex-1 min-w-0 h-9 flex items-center gap-2 rounded-full px-3 app-input backdrop-blur-md shadow-[0_4px_14px_rgba(0,0,0,0.42)]">
+            <i data-lucide="search" class="w-4 h-4 shrink-0" style="color:var(--accent)"></i>
+            <input id="searchInput" type="text" oninput="handleSearch(this.value)" placeholder="ស្វែងរកសំបកកង់ យ៉ាន់ សេវាកម្ម..." class="bg-transparent text-[11px] w-full min-w-0 outline-none" style="color:var(--text-main)" />
+            <button type="button" class="p-1 rounded-full hover:bg-amber-400/15 active:scale-90 transition shrink-0" aria-label="ស្កេនរូបភាព">
+              <i data-lucide="scan-line" class="w-4 h-4" style="color:var(--accent)"></i>
             </button>
           </div>
+
+          <!-- Notification Bell -->
+          <button type="button" class="relative w-9 h-9 rounded-full flex items-center justify-center border shrink-0 active:scale-90 transition shadow-[0_4px_12px_rgba(0,0,0,0.45)]" style="background:rgba(18,16,12,0.82);border-color:rgba(216,174,74,0.38)" aria-label="ការជូនដំណឹង">
+            <i data-lucide="bell" class="w-4 h-4" style="color:var(--accent)"></i>
+            <span class="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-red-500 text-white text-[8.5px] font-bold flex items-center justify-center">2</span>
+          </button>
         </div>
-        
-    <div id="searchDrawer" class="hidden mt-2.5 flex items-center gap-2 rounded-xl px-3 py-2 app-input backdrop-blur-md">
-      <i data-lucide="search" class="w-4 h-4 shrink-0" style="color:var(--accent)"></i>
-      <input id="searchInput" type="text" oninput="handleSearch(this.value)" placeholder="ស្វែងរកសំបកកង់ យ៉ាន់ ជាងសោរឡាន..." class="bg-transparent text-xs w-full outline-none" style="color:var(--text-main)" />
-      <button type="button" class="p-1 rounded-lg hover:bg-amber-400/15 active:scale-90 transition shrink-0" aria-label="ស្កេនរូបភាព">
-        <i data-lucide="scan-line" class="w-4 h-4" style="color:var(--accent)"></i>
-      </button>
-      <button type="button" onclick="toggleSearch()" class="p-0.5 rounded-lg opacity-70 hover:opacity-100 shrink-0" aria-label="បិទ">
-        <i data-lucide="x" class="w-3.5 h-3.5"></i>
-      </button>
-    </div>
-  
       </header>
-    
 
       <!-- MAIN SCROLLABLE HOME FEED -->
-      <main id="mainScroll" class="relative z-10 flex-1 overflow-y-auto no-scrollbar px-4 pt-4 pb-28 space-y-6">
+      <main id="mainScroll" class="relative z-10 flex-1 overflow-y-auto no-scrollbar px-2.5 pt-2.5 pb-24 space-y-5">
         
       
       <!-- 1. Luxury Promotional Banner Image Slider (3 Swipeable Automotive Banners + Dots) -->
-      <section class="space-y-2.5">
-        <div id="heroBannerTrack" onscroll="onBannerScroll()" class="flex overflow-x-auto snap-x snap-mandatory no-scrollbar rounded-[20px] border border-[#D8AE4A]/45 shadow-[0_14px_32px_rgba(0,0,0,0.68)]">
+      <section class="space-y-2">
+        <div id="heroBannerTrack" onscroll="onBannerScroll()" class="flex overflow-x-auto snap-x snap-mandatory no-scrollbar rounded-[18px] border border-[#D8AE4A]/45 shadow-[0_14px_32px_rgba(0,0,0,0.68)]">
           <!-- Slide 1: Luxury SUV & Wheels Promo -->
           <div class="relative w-full h-[174px] shrink-0 snap-center overflow-hidden bg-[#0A0908]">
             <img src="./assets/banner_suv_rescue.jpg" alt="សំបកកង់ និងយ៉ាន់ប្រណីត" class="absolute inset-0 w-full h-full object-cover object-right" />
             <div class="absolute inset-0 bg-gradient-to-r from-[#090806]/95 via-[#090806]/65 to-transparent"></div>
-            <div class="relative h-full p-4 flex flex-col justify-between max-w-[66%]">
+            <div class="relative h-full p-3.5 flex flex-col justify-between max-w-[66%]">
               <div class="flex items-center gap-1.5">
                 <span class="inline-flex items-center justify-center px-1.5 py-0.5 rounded-md border border-[#F3D998]/70" style="background:linear-gradient(135deg, #F4DC9B 0%, #CFA037 100%)">
                   <img src="./assets/lh_logo_transparent.png" alt="LH" class="h-3.5 w-auto object-contain" />
@@ -222,7 +213,7 @@
           <div class="relative w-full h-[174px] shrink-0 snap-center overflow-hidden bg-[#0A0908]">
             <img src="./assets/banner_wheel.jpg" alt="Michelin Pilot Sport 4" class="absolute inset-0 w-full h-full object-cover object-right" />
             <div class="absolute inset-0 bg-gradient-to-r from-[#090806]/92 via-[#090806]/58 to-transparent"></div>
-            <div class="relative h-full p-4 flex flex-col justify-between max-w-[66%]">
+            <div class="relative h-full p-3.5 flex flex-col justify-between max-w-[66%]">
               <span class="inline-block w-fit text-[9px] font-extrabold px-2.5 py-0.5 rounded-full border border-[#D8AE4A]/50 bg-[#14110B]/90 text-[#F3D279]">ដៃគូ Pro ផ្លូវការ</span>
               <div>
                 <h2 class="text-[15.5px] font-extrabold text-[#FAF3E3] leading-snug">Michelin & Forged Rims</h2>
@@ -240,7 +231,7 @@
           <div class="relative w-full h-[174px] shrink-0 snap-center overflow-hidden bg-[#0A0908]">
             <img src="./assets/banner_oil_parts.jpg" alt="ប្រេងម៉ាស៊ីន និងប្រព័ន្ធហ្វ្រាំង" class="absolute inset-0 w-full h-full object-cover object-right" />
             <div class="absolute inset-0 bg-gradient-to-r from-[#090806]/95 via-[#090806]/65 to-transparent"></div>
-            <div class="relative h-full p-4 flex flex-col justify-between max-w-[66%]">
+            <div class="relative h-full p-3.5 flex flex-col justify-between max-w-[66%]">
               <span class="inline-block w-fit text-[9px] font-extrabold px-2.5 py-0.5 rounded-full border border-[#D8AE4A]/50 bg-[#14110B]/90 text-[#F3D279]">គ្រឿងបន្លាស់សុទ្ធ 100%</span>
               <div>
                 <h2 class="text-[15.5px] font-extrabold text-[#FAF3E3] leading-snug">ប្រេងម៉ាស៊ីន និងហ្វ្រាំង</h2>
@@ -265,7 +256,7 @@
       
 
       <!-- 2. 3×2 Icon-Only Luxury Grid -->
-      <section class="grid grid-cols-3 gap-3">
+      <section class="grid grid-cols-3 gap-2">
         
           <button type="button" onclick="scrollToEl('featuredSection')" class="app-tile py-3.5 px-2 flex flex-col items-center justify-center gap-2">
             <i data-lucide="store" class="w-7 h-7 stroke-[1.75]" style="color:#D8AE4A;filter:drop-shadow(0 2px 6px rgba(216,174,74,0.22))"></i>
@@ -301,49 +292,49 @@
 
       
       <!-- 2.5 Horizontal Scrollable Car-Parts Sub-Category Pills (Clean Section Rhythm) -->
-      <section class="space-y-2.5 pt-1">
+      <section class="space-y-2 pt-0.5">
         <div class="flex items-center justify-between">
           <h2 class="text-[11.5px] font-bold tracking-wide" style="color:var(--text-sub)">ប្រភេទគ្រឿងបន្លាស់</h2>
         </div>
-        <div class="-mx-4 px-4">
-          <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar py-0.5">
+        <div class="-mx-2.5 px-2.5">
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
             
-              <button type="button" onclick="selectSubCat(this)" class="subcat-pill shrink-0 rounded-full px-4 py-2.5 flex items-center gap-2 border active:scale-95 transition" style="background:linear-gradient(145deg, rgba(22,19,14,0.95), rgba(12,11,8,0.98));border-color:#DFB758;box-shadow:0 6px 14px rgba(0,0,0,0.45), inset 0 1px 0 rgba(243,210,121,0.12)">
+              <button type="button" onclick="selectSubCat(this)" class="subcat-pill shrink-0 rounded-full px-3.5 py-2 flex items-center gap-2 border active:scale-95 transition" style="background:linear-gradient(145deg, rgba(22,19,14,0.95), rgba(12,11,8,0.98));border-color:#DFB758;box-shadow:0 6px 14px rgba(0,0,0,0.45), inset 0 1px 0 rgba(243,210,121,0.12)">
                 <i data-lucide="disc-3" class="w-4 h-4 shrink-0" style="color:#D8AE4A"></i>
                 <span class="text-[11px] font-semibold whitespace-nowrap" style="color:var(--text-main)">សំបកកង់</span>
               </button>
             
-              <button type="button" onclick="selectSubCat(this)" class="subcat-pill shrink-0 rounded-full px-4 py-2.5 flex items-center gap-2 border active:scale-95 transition" style="background:linear-gradient(145deg, rgba(22,19,14,0.95), rgba(12,11,8,0.98));border-color:rgba(197,150,44,0.38);box-shadow:0 6px 14px rgba(0,0,0,0.45), inset 0 1px 0 rgba(243,210,121,0.12)">
+              <button type="button" onclick="selectSubCat(this)" class="subcat-pill shrink-0 rounded-full px-3.5 py-2 flex items-center gap-2 border active:scale-95 transition" style="background:linear-gradient(145deg, rgba(22,19,14,0.95), rgba(12,11,8,0.98));border-color:rgba(197,150,44,0.38);box-shadow:0 6px 14px rgba(0,0,0,0.45), inset 0 1px 0 rgba(243,210,121,0.12)">
                 <i data-lucide="aperture" class="w-4 h-4 shrink-0" style="color:#D8AE4A"></i>
                 <span class="text-[11px] font-semibold whitespace-nowrap" style="color:var(--text-main)">យ៉ាន់ឡាន</span>
               </button>
             
-              <button type="button" onclick="selectSubCat(this)" class="subcat-pill shrink-0 rounded-full px-4 py-2.5 flex items-center gap-2 border active:scale-95 transition" style="background:linear-gradient(145deg, rgba(22,19,14,0.95), rgba(12,11,8,0.98));border-color:rgba(197,150,44,0.38);box-shadow:0 6px 14px rgba(0,0,0,0.45), inset 0 1px 0 rgba(243,210,121,0.12)">
+              <button type="button" onclick="selectSubCat(this)" class="subcat-pill shrink-0 rounded-full px-3.5 py-2 flex items-center gap-2 border active:scale-95 transition" style="background:linear-gradient(145deg, rgba(22,19,14,0.95), rgba(12,11,8,0.98));border-color:rgba(197,150,44,0.38);box-shadow:0 6px 14px rgba(0,0,0,0.45), inset 0 1px 0 rgba(243,210,121,0.12)">
                 <i data-lucide="droplets" class="w-4 h-4 shrink-0" style="color:#D8AE4A"></i>
                 <span class="text-[11px] font-semibold whitespace-nowrap" style="color:var(--text-main)">ប្រេងម៉ាស៊ីន</span>
               </button>
             
-              <button type="button" onclick="selectSubCat(this)" class="subcat-pill shrink-0 rounded-full px-4 py-2.5 flex items-center gap-2 border active:scale-95 transition" style="background:linear-gradient(145deg, rgba(22,19,14,0.95), rgba(12,11,8,0.98));border-color:rgba(197,150,44,0.38);box-shadow:0 6px 14px rgba(0,0,0,0.45), inset 0 1px 0 rgba(243,210,121,0.12)">
+              <button type="button" onclick="selectSubCat(this)" class="subcat-pill shrink-0 rounded-full px-3.5 py-2 flex items-center gap-2 border active:scale-95 transition" style="background:linear-gradient(145deg, rgba(22,19,14,0.95), rgba(12,11,8,0.98));border-color:rgba(197,150,44,0.38);box-shadow:0 6px 14px rgba(0,0,0,0.45), inset 0 1px 0 rgba(243,210,121,0.12)">
                 <i data-lucide="battery-charging" class="w-4 h-4 shrink-0" style="color:#D8AE4A"></i>
                 <span class="text-[11px] font-semibold whitespace-nowrap" style="color:var(--text-main)">អាគុយឡាន</span>
               </button>
             
-              <button type="button" onclick="selectSubCat(this)" class="subcat-pill shrink-0 rounded-full px-4 py-2.5 flex items-center gap-2 border active:scale-95 transition" style="background:linear-gradient(145deg, rgba(22,19,14,0.95), rgba(12,11,8,0.98));border-color:rgba(197,150,44,0.38);box-shadow:0 6px 14px rgba(0,0,0,0.45), inset 0 1px 0 rgba(243,210,121,0.12)">
+              <button type="button" onclick="selectSubCat(this)" class="subcat-pill shrink-0 rounded-full px-3.5 py-2 flex items-center gap-2 border active:scale-95 transition" style="background:linear-gradient(145deg, rgba(22,19,14,0.95), rgba(12,11,8,0.98));border-color:rgba(197,150,44,0.38);box-shadow:0 6px 14px rgba(0,0,0,0.45), inset 0 1px 0 rgba(243,210,121,0.12)">
                 <i data-lucide="disc" class="w-4 h-4 shrink-0" style="color:#D8AE4A"></i>
                 <span class="text-[11px] font-semibold whitespace-nowrap" style="color:var(--text-main)">ហ្វ្រាំងឡាន</span>
               </button>
             
-              <button type="button" onclick="selectSubCat(this)" class="subcat-pill shrink-0 rounded-full px-4 py-2.5 flex items-center gap-2 border active:scale-95 transition" style="background:linear-gradient(145deg, rgba(22,19,14,0.95), rgba(12,11,8,0.98));border-color:rgba(197,150,44,0.38);box-shadow:0 6px 14px rgba(0,0,0,0.45), inset 0 1px 0 rgba(243,210,121,0.12)">
+              <button type="button" onclick="selectSubCat(this)" class="subcat-pill shrink-0 rounded-full px-3.5 py-2 flex items-center gap-2 border active:scale-95 transition" style="background:linear-gradient(145deg, rgba(22,19,14,0.95), rgba(12,11,8,0.98));border-color:rgba(197,150,44,0.38);box-shadow:0 6px 14px rgba(0,0,0,0.45), inset 0 1px 0 rgba(243,210,121,0.12)">
                 <i data-lucide="sun" class="w-4 h-4 shrink-0" style="color:#D8AE4A"></i>
                 <span class="text-[11px] font-semibold whitespace-nowrap" style="color:var(--text-main)">ចង្កៀង LED</span>
               </button>
             
-              <button type="button" onclick="selectSubCat(this)" class="subcat-pill shrink-0 rounded-full px-4 py-2.5 flex items-center gap-2 border active:scale-95 transition" style="background:linear-gradient(145deg, rgba(22,19,14,0.95), rgba(12,11,8,0.98));border-color:rgba(197,150,44,0.38);box-shadow:0 6px 14px rgba(0,0,0,0.45), inset 0 1px 0 rgba(243,210,121,0.12)">
+              <button type="button" onclick="selectSubCat(this)" class="subcat-pill shrink-0 rounded-full px-3.5 py-2 flex items-center gap-2 border active:scale-95 transition" style="background:linear-gradient(145deg, rgba(22,19,14,0.95), rgba(12,11,8,0.98));border-color:rgba(197,150,44,0.38);box-shadow:0 6px 14px rgba(0,0,0,0.45), inset 0 1px 0 rgba(243,210,121,0.12)">
                 <i data-lucide="sparkles" class="w-4 h-4 shrink-0" style="color:#D8AE4A"></i>
                 <span class="text-[11px] font-semibold whitespace-nowrap" style="color:var(--text-main)">គ្រឿងតុបតែង</span>
               </button>
             
-              <button type="button" onclick="selectSubCat(this)" class="subcat-pill shrink-0 rounded-full px-4 py-2.5 flex items-center gap-2 border active:scale-95 transition" style="background:linear-gradient(145deg, rgba(22,19,14,0.95), rgba(12,11,8,0.98));border-color:rgba(197,150,44,0.38);box-shadow:0 6px 14px rgba(0,0,0,0.45), inset 0 1px 0 rgba(243,210,121,0.12)">
+              <button type="button" onclick="selectSubCat(this)" class="subcat-pill shrink-0 rounded-full px-3.5 py-2 flex items-center gap-2 border active:scale-95 transition" style="background:linear-gradient(145deg, rgba(22,19,14,0.95), rgba(12,11,8,0.98));border-color:rgba(197,150,44,0.38);box-shadow:0 6px 14px rgba(0,0,0,0.45), inset 0 1px 0 rgba(243,210,121,0.12)">
                 <i data-lucide="cog" class="w-4 h-4 shrink-0" style="color:#D8AE4A"></i>
                 <span class="text-[11px] font-semibold whitespace-nowrap" style="color:var(--text-main)">គ្រឿងបន្លាស់</span>
               </button>
@@ -355,7 +346,7 @@
 
       
       
-    <section id="featuredSection" class="pt-5 border-t space-y-3.5" style="border-color:var(--header-border)">
+    <section id="featuredSection" class="pt-4 border-t space-y-3" style="border-color:var(--header-border)">
       <div class="flex items-center justify-between gap-2">
         <h2 class="text-[13.5px] font-bold tracking-wide" style="color:var(--accent)">ផលិតផលពេញនិយម</h2>
 
@@ -369,16 +360,16 @@
         </div>
       </div>
 
-      <div id="productGrid" class="grid grid-cols-2 gap-3"></div>
+      <div id="productGrid" class="grid grid-cols-2 gap-2.5"></div>
     </section>
   
       
-    <section id="servicesSection" class="pt-5 border-t space-y-3" style="border-color:var(--header-border)">
+    <section id="servicesSection" class="pt-4 border-t space-y-2.5" style="border-color:var(--header-border)">
       <div class="flex items-center justify-between">
         <h2 class="text-[13.5px] font-bold tracking-wide" style="color:var(--accent)">សេវាកម្មអាទិភាព</h2>
         <span class="text-[10px] font-semibold" style="color:var(--text-sub)">ស្ថានភាពទំនេរ</span>
       </div>
-      <div id="servicesList" class="space-y-2.5"></div>
+      <div id="servicesList" class="space-y-2"></div>
     </section>
   
     
@@ -386,7 +377,7 @@
 
       <!-- 7. BOTTOM NAVIGATION (KHMER) -->
       
-    <nav class="app-nav absolute bottom-0 inset-x-0 h-[68px] px-2 pb-1.5 flex items-center justify-around z-30">
+    <nav class="app-nav absolute bottom-0 inset-x-0 h-[66px] px-1.5 pb-1.5 flex items-center justify-around z-30">
       <button type="button" onclick="selectNav('Home'); scrollToTop();" data-nav="Home" class="nav-btn flex flex-col items-center gap-0.5 active:scale-95 transition min-w-[52px]" style="color:var(--accent)">
         <i data-lucide="home" class="w-5 h-5"></i>
         <span class="text-[9.5px] font-bold">ទំព័រដើម</span>
@@ -442,14 +433,8 @@
     let cartCount = 2;
 
     function toggleSearch() {
-      const box = document.getElementById('searchDrawer');
-      if (!box) return;
-      const wasHidden = box.classList.contains('hidden');
-      box.classList.toggle('hidden');
-      if (wasHidden) {
-        const inp = document.getElementById('searchInput');
-        if (inp) inp.focus();
-      }
+      const inp = document.getElementById('searchInput');
+      if (inp) inp.focus();
     }
 
     function renderProducts() {
@@ -465,7 +450,7 @@
       });
 
       if (productViewMode === 'list') {
-        grid.className = 'flex flex-col gap-3';
+        grid.className = 'flex flex-col gap-2.5';
         grid.innerHTML = items.map(p => `
           <div class="app-card p-2 flex items-center gap-2.5 cursor-pointer active:scale-[0.99] transition backdrop-blur-md">
             <div class="relative w-24 h-24 rounded-xl overflow-hidden bg-black/25 shrink-0">
@@ -497,7 +482,7 @@
         return;
       }
 
-      grid.className = 'grid grid-cols-2 gap-3';
+      grid.className = 'grid grid-cols-2 gap-2.5';
       grid.innerHTML = items.map(p => `
         <div class="app-card overflow-hidden flex flex-col justify-between cursor-pointer active:scale-[0.98] transition backdrop-blur-md">
           <div>
